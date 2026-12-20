@@ -1426,6 +1426,19 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .card__cat{padding:2px 12px;border:2px solid var(--dark);border-radius:8px;background:var(--sh);color:var(--dark);box-shadow:-2px 3px 0 rgba(0,0,0,.45);rotate:-1.5deg}
 .card h3{text-shadow:3px 3px 0 var(--c)}
 .card:hover h3{text-shadow:4px 4px 0 var(--sh)}
+
+/* project cards v3: dark title shadow + dotted colour shadow layer */
+.card h3{text-shadow:3px 3px 0 #000}
+.card:hover h3{text-shadow:4px 4px 0 #000}
+.card__btn{--r:0deg;isolation:isolate}
+.card:nth-child(odd) .card__btn{--r:-.9deg}.card:nth-child(even) .card__btn{--r:.9deg}
+.card__cover{z-index:1;box-shadow:none!important}
+.card__btn:hover .card__cover,.card__btn:focus-visible .card__cover{box-shadow:none!important}
+.card__btn::before,.card__btn::after{content:"";position:absolute;z-index:0;top:0;left:0;width:100%;aspect-ratio:16/10;border-radius:30px 8px 30px 8px;rotate:var(--r);pointer-events:none;transition:translate .45s var(--ease),rotate .45s var(--ease)}
+.card__btn::before{background:#05091A;translate:-12px 13px}
+.card__btn::after{background:radial-gradient(rgba(12,20,39,.2) 1.7px,transparent 2.1px) 0 0/12px 12px,radial-gradient(rgba(255,255,255,.11) 1.7px,transparent 2.1px) 6px 6px/12px 12px,var(--sh);translate:-9px 10px}
+.card__btn:hover::before,.card__btn:focus-visible::before{rotate:0deg;translate:-20px 13px}
+.card__btn:hover::after,.card__btn:focus-visible::after{rotate:0deg;translate:-17px 10px}
 </style>
 </head>
 <body>
