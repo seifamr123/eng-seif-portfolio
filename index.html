@@ -15,7 +15,12 @@
 <meta property="og:url" content="https://seifamr.seifamr.workers.dev/">
 <meta name="theme-color" content="#17284F">
 <meta name="color-scheme" content="dark">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/seifamr123/eng-seif-portfolio/main/og.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/seifamr123/eng-seif-portfolio/main/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seif Amr — Product &amp; UX Designer, Researcher, Writer">
 <meta name="generator" content="Seif Amr Portfolio — single-file HTML edition">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -1515,6 +1520,25 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 @keyframes rocketGo{to{translate:0 -260px;opacity:0}}
 @media(max-width:700px){.foot2__bar{padding-right:24px;padding-bottom:96px;justify-content:center}.foot2__scene{height:76px}}
 @media(prefers-reduced-motion:reduce){.foot2__scene .px-sp,.foot2__walker,.foot2__cur,.foot2__rocket .px-sp{animation:none}}
+
+/* ===== v8: dotted shadows for ticket, way cards, about card ===== */
+.tkw{--c:var(--lime);isolation:isolate;--dots:radial-gradient(rgba(12,20,39,.24) 1.7px,transparent 2.1px) 0 0/12px 12px,radial-gradient(rgba(255,255,255,.18) 1.7px,transparent 2.1px) 6px 6px/12px 12px}
+.tkw .ticket{box-shadow:none!important;filter:none!important}
+.tkw::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:30px 10px 30px 10px;rotate:-.7deg;translate:-10px 11px;background:var(--dots),var(--c);box-shadow:-3px 3px 0 #0C1427;transition:translate .5s var(--ease),rotate .5s var(--ease)}
+.tkw:hover::before{rotate:.3deg}
+@media(max-width:700px){.tkw::before{translate:-6px 7px}}
+.way__list li,.about__id--art{overflow:visible!important}
+.about__art{border-radius:26px 6px 26px 6px}
+.way__list li::before,.way__list li::after,.about__id--art::before,.about__id--art::after{display:block!important;height:auto!important;width:auto!important;transform:none!important;opacity:1!important;bottom:-3px;right:-3px;left:-3px;top:-3px;mask:none}
+.way.in .way__list li::before{transform:none!important}
+.way__list li{background:none!important;box-shadow:none!important;position:relative;isolation:isolate;border-color:transparent!important;--dots:radial-gradient(rgba(12,20,39,.22) 1.6px,transparent 2px) 0 0/11px 11px,radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 2px) 5px 5px/11px 11px}
+.way__list li::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:26px 8px 26px 8px;translate:-7px 8px;background:var(--dots),var(--k);box-shadow:-3px 3px 0 #17284F;transition:translate .45s var(--ease)}
+.way__list li::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:26px 8px 26px 8px;border:3px solid #17284F;background:radial-gradient(rgba(12,20,39,.08) 1.5px,transparent 2px) 0 0/16px 16px,#FFFBF1}
+.way__list li:hover::before{translate:-12px 13px}
+.about__id--art{background:none!important;box-shadow:none!important;position:relative;isolation:isolate;border-color:transparent!important}
+.about__id--art::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:32px 10px 32px 10px;translate:-9px 10px;background:radial-gradient(rgba(12,20,39,.2) 1.7px,transparent 2.1px) 0 0/12px 12px,radial-gradient(rgba(255,255,255,.3) 1.7px,transparent 2.1px) 6px 6px/12px 12px,var(--lime);box-shadow:-3px 3px 0 #0C1427;transition:translate .5s var(--ease)}
+.about__id--art::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:32px 10px 32px 10px;border:3px solid #0C1427;background:radial-gradient(rgba(12,20,39,.09) 1.6px,transparent 2.1px) 0 0/16px 16px,#fff}
+.about__id--art:hover::before{translate:-13px 15px}
 </style>
 </head>
 <body>
@@ -2348,7 +2372,7 @@ function showStation(i,move){
   curSt=i;var e=JOURNEY[i];
   $$('.stn__x',stns).forEach(function(b,k){b.setAttribute('aria-pressed',k===i);b.parentNode.classList.toggle('on',k===i)});
   $$('.seg',svg).forEach(function(s,k){s.classList.toggle('done',k<i)});
-  ticket.style.setProperty('--c',e.color);
+  ticket.style.setProperty('--c',e.color);if(ticket.parentNode)ticket.parentNode.style.setProperty('--c',e.color);
   ticket.innerHTML='<div class="tk__head">'+lg(e,'lg--xl')+'<div><p class="tk__n">المحطة '+(i+1)+' من '+N+'</p><h3><bdi>'+e.co+'</bdi></h3>'+(e.en&&e.en!==e.co?'<p class="tk__org"><bdi>'+e.en+'</bdi></p>':'')+'<p class="tk__role"><bdi>'+e.role+'</bdi></p></div><span class="tk__date">'+e.date+'</span></div>'+
     '<div class="tk__tear" aria-hidden="true"></div>'+
     '<div class="tk__body"><p class="tk__h">ما عملت عليه هنا</p><ol>'+e.pts.map(function(x,k){return '<li><b>'+(k+1)+'</b><span>'+x+'</span></li>'}).join('')+'</ol></div>'+
@@ -2643,8 +2667,8 @@ function svg(name,px,cls){var rows=SPR[name],h=rows.length,w=Math.max.apply(null
 function sideSprites(host,list){if(!host||reduce)return;host.style.position='relative';
   list.forEach(function(c){var t=document.createElement('div');t.innerHTML=svg(c[0],c[1],'px-sp '+(c[4]||''));var e=t.firstChild;e.setAttribute('style',c[2]+';--d:'+c[3]+'s');host.appendChild(e)})}
 var tkEl=document.getElementById('ticket');
-if(tkEl&&!reduce){var tw=document.createElement('div');tw.style.position='relative';tkEl.parentNode.insertBefore(tw,tkEl);tw.appendChild(tkEl);
-  sideSprites(tw,[['wire',5,'top:calc(50% - 44px);right:-74px',0,'hm tkx'],['search',5,'bottom:18%;left:-70px',.8,'hm tkx']])}
+if(tkEl){var tw=document.createElement('div');tw.className='tkw';tw.style.position='relative';tkEl.parentNode.insertBefore(tw,tkEl);tw.appendChild(tkEl);
+  if(!reduce)sideSprites(tw,[['wire',5,'top:calc(50% - 44px);right:-74px',0,'hm tkx'],['search',5,'bottom:18%;left:-70px',.8,'hm tkx']])}
 /* ---- hero floaters: 3 right (AI, product design, filters), 2 left (UX, layers) ---- */
 var hero=document.getElementById('home');
 if(hero&&!reduce){
