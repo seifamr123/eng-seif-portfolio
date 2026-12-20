@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المهندس سيف عمرو | مصمم منتجات وباحث تجربة مستخدم ومطوّر Flutter</title>
 <meta name="description" content="المهندس سيف عمرو أبوبكر، مصمم منتجات وباحث تجربة مستخدم ومطوّر تطبيقات باستخدام Flutter من القاهرة. تصميم تجارب واضحة للجوال والويب ولوحات التحكم والساعات الذكية.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317284F'/%3E%3Cpath d='M32 10l19 11v22L32 54 13 43V21z' fill='%23C9E83A'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"سيف عمرو أبوبكر","alternateName":"Seif Amr Abubakr","jobTitle":"Product Designer, UX Researcher & Flutter Developer","url":"https://seifamr.seifamr.workers.dev/","email":"saifbhq@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"sameAs":["https://linkedin.com/in/saif-amr-0409b123b","https://behance.net/saif6"]}</script>
 <link rel="canonical" href="https://seifamr.seifamr.workers.dev/">
 <meta property="og:url" content="https://seifamr.seifamr.workers.dev/">
 <meta name="theme-color" content="#17284F">
@@ -957,9 +962,10 @@ body.is-loading{overflow:hidden}
 .lg img{padding:0!important;object-fit:cover!important;background:var(--c)!important;border-radius:inherit}
 .lg{background:#fff}
 .hex--glow{display:none!important}
-.gglow{position:fixed;inset:0;z-index:60;pointer-events:none;background-image:var(--hexg);background-size:52px 90px;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 170px at var(--gx,50%) var(--gy,50%),#000,transparent 72%);mask-image:radial-gradient(circle 170px at var(--gx,50%) var(--gy,50%),#000,transparent 72%)}
-.gglow.on{opacity:.9}
-@media(hover:none){.gglow{display:none}}
+section[data-section]{isolation:isolate}
+section[data-section]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--hexg);background-size:52px 90px;opacity:0;transition:opacity .35s;-webkit-mask-image:radial-gradient(circle 190px at var(--lx,-999px) var(--ly,-999px),#000,transparent 72%);mask-image:radial-gradient(circle 190px at var(--lx,-999px) var(--ly,-999px),#000,transparent 72%)}
+section[data-section].glow-on::before{opacity:.85}
+@media(hover:none){section[data-section]::before{display:none}}
 .dlg__body{text-align:center}.dlg__list{justify-items:center}.dlg__list li{padding-inline-start:0;padding-inline-end:0}.dlg__list li::before{display:none}.dlg__list li{display:flex;gap:10px;align-items:center;justify-content:center}.dlg__list li::after{content:"";order:-1;width:9px;height:9px;background:var(--lime);transform:rotate(45deg);flex:none}
 .dlg__cta,.dlg__body .btn{margin-inline:auto}.dlg__body>div:last-child{justify-content:center;display:flex;flex-wrap:wrap;gap:14px}
 
@@ -1319,7 +1325,6 @@ p,.card p,.sec-sub,.about__body,.tk__body li,.cert__by{text-wrap:pretty}
 <a class="skip" href="#work">تخطَّ إلى الأعمال</a>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="gglow" id="gglow" aria-hidden="true"></div>
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__strips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="loader__inner">
@@ -1383,7 +1388,6 @@ p,.card p,.sec-sub,.about__body,.tk__body li,.cert__by{text-wrap:pretty}
       <span class="sec-head__mark"><svg class="ic"><use href="#i-briefcase-business"/></svg></span>
       <h2 class="split">أعمال مختارة</h2>
       <span class="sec-head__line"></span>
-      <span class="sec-head__count" id="count-vis">5 مشاريع</span>
     </header>
     <p class="sec-sub rv">أربعة أعمال مختارة على شاشات الجوال والويب ولوحات التحكم. اختر أي مشروع لترى تفاصيله ورابط دراسة الحالة.</p>
 
@@ -1737,7 +1741,7 @@ $$('.split').forEach(function(h){
 });
 
 /* ============ Projects ============ */
-var grid=$('#grid'),filtersEl=$('#filters'),countVis=$('#count-vis'),curF='all';
+var grid=$('#grid'),filtersEl=$('#filters'),curF='all';
 function arCount(n){return n===1?'مشروع واحد':n===2?'مشروعان':n+' مشاريع'}
 grid.innerHTML=D.projects.map(function(p,i){
   var img=p.image?'<img src="'+p.image+'" alt="'+(p.alt||'')+'" loading="lazy"'+(p.fit?' style="object-fit:'+p.fit+'"':'')+' onerror="this.remove()">':'';
@@ -1765,7 +1769,6 @@ filtersEl.addEventListener('click',function(e){
     var shown=0;
     cards.forEach(function(c){var ok=curF==='all'||c.dataset.cat===curF;c.classList.toggle('gone',!ok);if(ok)shown++});
     grid.classList.toggle('filtered',curF!=='all');grid.classList.toggle('solo',shown===1);
-    countVis.textContent=arCount(shown);
     requestAnimationFrame(function(){requestAnimationFrame(function(){cards.forEach(function(c){if(!c.classList.contains('gone'))c.classList.remove('hide')})})});
   },reduce?0:240);
 });
@@ -1892,7 +1895,7 @@ window.addEventListener('resize',function(){movePill($('#navlinks a.on'))});
 if(document.fonts)document.fonts.ready.then(function(){movePill($('#navlinks a.on'))});
 
 /* ============ Pointer-responsive hero and cursor ============ */
-var gg=document.getElementById('gglow');if(gg&&fine&&!reduce){window.addEventListener('pointermove',function(e){gg.style.setProperty('--gx',e.clientX+'px');gg.style.setProperty('--gy',e.clientY+'px');gg.classList.add('on')},{passive:true});document.addEventListener('pointerleave',function(){gg.classList.remove('on')})}
+var secs=[].slice.call(document.querySelectorAll('section[data-section]')),px=-1,py=-1,raf=0;function glowUpdate(){raf=0;secs.forEach(function(el){var r=el.getBoundingClientRect(),inn=px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom;if(inn){el.style.setProperty('--lx',(px-r.left)+'px');el.style.setProperty('--ly',(py-r.top)+'px')}el.classList.toggle('glow-on',inn)})}function glowReq(){if(!raf)raf=requestAnimationFrame(glowUpdate)}if(fine&&!reduce){window.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;glowReq()},{passive:true});window.addEventListener('scroll',function(){if(px>=0)glowReq()},{passive:true});document.addEventListener('pointerleave',function(){px=py=-1;glowReq()})}
 
 var hero=$('#home'),glow=$('#hexglow'),depthEls=$$('#hero-visual [data-depth]'),cur=$('#cursor');
 var mouseX=-100,mouseY=-100,ringX=-100,ringY=-100,heroActive=false;
