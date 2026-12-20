@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seifamr.seifamr.workers.dev/sitemap.xml
