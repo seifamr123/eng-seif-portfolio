@@ -6,7 +6,7 @@
 <title>سيف عمرو | Product &amp; UX Designer · Researcher · Writer</title>
 <meta name="claude:search" content="Portfolio website of Seif Amr, a product and UX designer, researcher and writer. Browse selected UX/UI case studies, an interactive experience treasure map, certificates and a contact form. Arabic right-to-left, dark navy and lime design.">
 <meta name="description" content="سيف عمرو، مصمم منتجات وتجربة مستخدم مبدع. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317284F'/%3E%3Cpath d='M32 10l19 11v22L32 54 13 43V21z' fill='%23C9E83A'/%3E%3C/svg%3E">
@@ -1457,10 +1457,29 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 
 /* ===== v5: simpler badges, hero floaters, pixel cursor ===== */
 .card__src i{display:none}
-.cursor__ring,.cursor__dot{display:none!important}
 .hero-fl{position:absolute;z-index:3;left:0;top:0;display:block;image-rendering:pixelated;pointer-events:none;will-change:translate,rotate;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.35))}
-.px-cv{position:fixed;inset:0;width:100%;height:100%;z-index:119;pointer-events:none}
 @media(max-width:1000px){.hero-fl{display:none}}
+
+/* ===== v6: ticket sprites, dotted shadows, WhatsApp, form ===== */
+@media(max-width:1300px){.tkx{scale:.8}.tkx:nth-of-type(1){right:-34px!important}}
+@media(max-width:1240px){.tkx{display:none}}
+.links li{position:relative;isolation:isolate;--dots:radial-gradient(rgba(12,20,39,.26) 1.6px,transparent 2px) 0 0/10px 10px,radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2px) 5px 5px/10px 10px}
+.links li:nth-child(1){--sh:var(--lime)}.links li:nth-child(2){--sh:var(--coral)}.links li:nth-child(3){--sh:var(--blue)}.links li:nth-child(4){--sh:var(--sun)}.links li:nth-child(5){--sh:var(--cream)}
+.links li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;translate:-6px 6px;background:var(--dots),var(--sh,var(--lime))}
+.links a{box-shadow:none!important;background:linear-gradient(rgba(243,236,220,.07),rgba(243,236,220,.07)),#0F1830!important}
+.links a:hover{transform:translate(-4px,4px)}
+.iss{isolation:isolate;box-shadow:none;background:none;border:2px solid transparent}
+.iss::after{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:22px;background:#FAF4E6;border:2px solid #17284F}
+.iss::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:22px;translate:-8px 9px;background:radial-gradient(rgba(255,255,255,.16) 1.7px,transparent 2.1px) 0 0/11px 11px,#17284F}
+.wa-fab{position:fixed;z-index:130;right:22px;bottom:22px;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#25D366;color:#fff;border:3px solid #0C1427;box-shadow:-4px 5px 0 #0C1427;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.wa-fab svg{width:34px;height:34px;fill:currentColor}
+.wa-fab:hover,.wa-fab:focus-visible{transform:translate(-2px,3px) rotate(-6deg);box-shadow:-2px 2px 0 #0C1427}
+.wa-fab::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #25D366;opacity:.0;animation:waPing 2.8s ease-out infinite}
+@keyframes waPing{0%{scale:.8;opacity:.7}100%{scale:1.25;opacity:0}}
+@media(max-width:700px){.wa-fab{right:14px;bottom:96px;width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.wa-fab::after{animation:none}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form .btn[disabled]{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1783,8 +1802,8 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
         <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
         <div class="field"><label for="f-mail">البريد الإلكتروني</label><input id="f-mail" name="email" type="email" dir="ltr" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail" role="alert"></p></div>
         <div class="field"><label for="f-msg">رسالتك</label><textarea id="f-msg" name="msg" rows="4" placeholder="مثال: أحتاج إلى تصميم لوحة تحكم لمنتج جديد…" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg" role="alert"></p></div>
-        <button class="btn btn--lime magnetic" type="submit"><svg class="ic"><use href="#i-send"/></svg> إرسال الرسالة</button>
-        <p class="form__hint">سيفتح الزر تطبيق البريد لديك ومعه رسالتك جاهزة للإرسال.</p>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--lime magnetic" type="submit"><svg class="ic"><use href="#i-send"/></svg> إرسال الرسالة</button>
+        <p class="form__hint">ستصلني رسالتك مباشرة على بريدي، من غير ما تفتح تطبيق البريد.</p>
         <p class="form__note" id="note" role="status"></p>
       </form>
 
@@ -1800,6 +1819,7 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 </section>
 </main>
 
+<a class="wa-fab" href="https://wa.me/201026820515?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D9%8A%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83" target="_blank" rel="noopener" aria-label="تواصل معي على واتساب" title="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <footer class="foot grain-dark">
   <p>© <bdi>2026</bdi> <bdi dir="ltr">Seif Amr Abubakr</bdi></p>
   <a class="foot__top" href="#home" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-arrow-left" style="transform:rotate(90deg);transform-origin:center"/></svg></a>
@@ -2472,7 +2492,7 @@ if(roleToggle){
   row.addEventListener('pointerover',show);row.addEventListener('focusin',show);row.addEventListener('click',show);
 })();
 
-/* ============ Contact form (mailto, no fake send) ============ */
+/* ============ Contact form (direct send via FormSubmit) ============ */
 var form=$('#form'),note=$('#note');
 var msgs={name:'اكتب اسمك.',email:'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.',msg:'اكتب رسالتك باختصار.'};
 function check(f){
@@ -2486,10 +2506,16 @@ form.addEventListener('submit',function(e){
   e.preventDefault();
   var fields=$$('input,textarea',form),ok=fields.map(check).every(Boolean);
   if(!ok){note.textContent='راجع الحقول المظلّلة بالأحمر ثم أعد المحاولة.';var first=fields.filter(function(f){return f.getAttribute('aria-invalid')==='true'})[0];if(first)first.focus();return}
-  var d=new FormData(form);
-  var body='الاسم: '+d.get('name')+'\nالبريد: '+d.get('email')+'\n\n'+d.get('msg');
-  note.textContent='فتحنا رسالتك في تطبيق البريد. لم تُرسل بعد، اضغط «إرسال» هناك لإتمامها.';
-  location.href='mailto:saifbhq@gmail.com?subject='+encodeURIComponent('رسالة من '+d.get('name')+' عبر الموقع')+'&body='+encodeURIComponent(body);
+  var d=new FormData(form),btn=form.querySelector('button[type=submit]');
+  if(d.get('_honey'))return;
+  btn.disabled=true;note.textContent='جارٍ إرسال رسالتك…';
+  fetch('https://formsubmit.co/ajax/saifbhq@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:d.get('name'),email:d.get('email'),message:d.get('msg'),_subject:'رسالة جديدة من '+d.get('name')+' عبر البورتفوليو',_replyto:d.get('email'),_template:'table',_captcha:'false'})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(j&&(j.success===true||j.success==='true')){note.textContent='وصلتني رسالتك ✓ سأرد عليك على بريدك قريبًا.';form.reset();$$('input,textarea',form).forEach(function(f){f.removeAttribute('aria-invalid')})}
+    else throw new Error('fail')})
+  .catch(function(){note.innerHTML='تعذّر الإرسال الآن. جرّب مرة أخرى أو راسلني على <a href="mailto:saifbhq@gmail.com" style="text-decoration:underline">saifbhq@gmail.com</a>.'})
+  .then(function(){btn.disabled=false});
 });
 })();
 
@@ -2546,13 +2572,15 @@ put(iss,'spark',4,'bottom:-12px;right:16%','hm',1);put(iss,'book',5,'top:38%;lef
 <script>
 (function(){
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var C={y:'#F4B63F',r:'#E5533D',w:'#FFFFFF',g:'#5BB04A',l:'#C9E83A',b:'#22C2F8',p:'#B9A8FF',o:'#F08A3C',n:'#8A5A2B',k:'#17284F'};
+var C={y:'#F4B63F',r:'#E5533D',w:'#FFFFFF',g:'#5BB04A',l:'#C9E83A',b:'#22C2F8',p:'#B9A8FF',o:'#F08A3C',n:'#8A5A2B',k:'#17284F',d:'#0B5CAD'};
 var SPR={
-robot:[".....yy.....",".....yy.....","..pppppppp..",".pppppppppp.","ppwwwppwwwpp","ppwkwppwkwpp","pppppppppppp","ppllllllllpp",".pppppppppp.","..pp....pp.."],
-pen:["......rr.",".....rrrr","....yyyr.","...yyyy..","..yyyy...",".yyyy....","nnyy.....","nnn......"],
-funnel:["bbbbbbbbbbb",".bbwbbbbbb.","..bbbbbbb..","...bbbbb...","....bbb....","....bwb....","....bbb...."],
+ai:[".pppppppppp.","pppppppppppp","ppppplpppppp","pppplllppppp","ppplllllpppp","pppplllppppp","ppppplpppppp",".pppppppppp.","..ppp.......","...p........"],
+flow:["....pppp....","....pwwp....","....pppp....",".....ww.....",".wwwwwwwwww.",".ww......ww.","bbbb....oooo","bwwb....owwo","bbbb....oooo"],
+flutter:["......bbbb",".....bbbb.","....bbbb..","...bbbb...","..bbbb....","...bbbb...","....bbdd..","...bbdddd.","....bddd..",".....dd..."],
 wire:["wwwwwwwwwwww","wrywwwwwwwww","wwwwwwwwwwww","wppppwbbbbww","wppppwbbbbww","wppppwbbbbww","wwwwwwwwwwww","wllllllllwww","wwwwwwwwwwww"],
-layers:["....oooo....","..oooooooo..","oooooooooooo",".bbbbbbbbbb.","bbbbbbbbbbbb",".pppppppppp.","pppppppppppp"]
+btn:[".lllllllll......","lllllllllll.....","lkkkkkkkkkl.....","lllllllllll.w...","lllllllllll.ww..",".lllllllll.www..","..........wwww.."],
+user:["..bbbb..",".bbbbbb.",".bbbbbb.","..bbbb..",".oooooo.","oooooooo","oooooooo","oooooooo"],
+search:["..bbbb....",".bwwwwb...","bw....wb..","bw....wb..","bw....wb..",".bwwwwb...","..bbbbbb..",".......nn.","........nn"]
 };
 function svg(name,px,cls){var rows=SPR[name],h=rows.length,w=Math.max.apply(null,rows.map(function(r){return r.length})),W=w+2,H=h+2,g=[],i,j;
  for(j=0;j<H;j++){g[j]=[];for(i=0;i<W;i++)g[j][i]=null}
@@ -2562,10 +2590,15 @@ function svg(name,px,cls){var rows=SPR[name],h=rows.length,w=Math.max.apply(null
  var r='';for(j=0;j<H;j++)for(i=0;i<W;i++)if(out[j][i])r+='<rect x="'+i+'" y="'+j+'" width="1" height="1" fill="'+out[j][i]+'"/>';
  return '<svg class="'+cls+'" viewBox="0 0 '+W+' '+H+'" width="'+W*px+'" height="'+H*px+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>'}
 
+function sideSprites(host,list){if(!host||reduce)return;host.style.position='relative';
+  list.forEach(function(c){var t=document.createElement('div');t.innerHTML=svg(c[0],c[1],'px-sp '+(c[4]||''));var e=t.firstChild;e.setAttribute('style',c[2]+';--d:'+c[3]+'s');host.appendChild(e)})}
+var tkEl=document.getElementById('ticket');
+if(tkEl&&!reduce){var tw=document.createElement('div');tw.style.position='relative';tkEl.parentNode.insertBefore(tw,tkEl);tw.appendChild(tkEl);
+  sideSprites(tw,[['wire',5,'top:calc(50% - 44px);right:-74px',0,'hm tkx'],['search',5,'bottom:18%;left:-70px',.8,'hm tkx']])}
 /* ---- hero floaters: 3 right (AI, product design, filters), 2 left (UX, layers) ---- */
 var hero=document.getElementById('home');
 if(hero&&!reduce){
-  var cfg=[['robot',7,.86,.2,0],['pen',8,.92,.5,1.3],['funnel',7,.8,.74,2.1],['wire',6,.1,.3,.7],['layers',7,.16,.68,1.9]];
+  var cfg=[['ai',7,.86,.2,0],['flow',7,.92,.5,1.3],['flutter',7,.8,.74,2.1],['wire',6,.1,.3,.7],['btn',7,.16,.68,1.9]];
   var fl=cfg.map(function(c){var t=document.createElement('div');t.innerHTML=svg(c[0],c[1],'hero-fl');var e=t.firstChild;hero.appendChild(e);return {e:e,fx:c[2],fy:c[3],ph:c[4],ox:0,oy:0,vx:0,vy:0}});
   var mx=-999,my=-999;
   hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
@@ -2584,31 +2617,6 @@ if(hero&&!reduce){
     requestAnimationFrame(loop)})(t0);
 }
 
-/* ---- creative pixel cursor trail: sparkle star + coloured pixel squares ---- */
-if(fine&&!reduce){
-  var cv=document.createElement('canvas');cv.className='px-cv';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-  var cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),VW=0,VH=0;
-  function rs(){VW=innerWidth;VH=innerHeight;cv.width=VW*dpr;cv.height=VH*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingEnabled=false}
-  rs();addEventListener('resize',rs);
-  var PAL=['#C9E83A','#F08A3C','#22C2F8','#B9A8FF','#F4B63F','#FFFFFF'],G=7;
-  var mx2=-100,my2=-100,sx=-100,sy=-100,hov=false,parts=[],lastCell='',ci=0,vis=false;
-  addEventListener('pointermove',function(e){mx2=e.clientX;my2=e.clientY;vis=true},{passive:true});
-  document.addEventListener('pointerover',function(e){hov=!!e.target.closest('a,button,input,textarea,[role="button"]')});
-  document.addEventListener('pointerleave',function(){vis=false});
-  var STAR=["..1..",".121.","12221",".121.","..1.."];
-  (function draw(now){
-    cx.clearRect(0,0,VW,VH);
-    sx+=(mx2-sx)*.22;sy+=(my2-sy)*.22;
-    var gx=Math.round(sx/G)*G,gy=Math.round(sy/G)*G,key=gx+','+gy;
-    if(vis&&key!==lastCell){lastCell=key;parts.push({x:gx,y:gy,c:PAL[ci++%PAL.length],t:now,s:G-(ci%3)})}
-    parts=parts.filter(function(p){return now-p.t<650});
-    parts.forEach(function(p){var a=1-(now-p.t)/650;cx.globalAlpha=a*.9;cx.fillStyle=p.c;var s=Math.max(2,Math.round(p.s*a));cx.fillRect(p.x+(G-s)/2,p.y+(G-s)/2,s,s)});
-    cx.globalAlpha=1;
-    if(vis){var sc=hov?4:3,pulse=(Math.floor(now/260)%2)?1:0,ox=gx-2*sc-sc/2,oy=gy-2*sc-sc/2;
-      for(var j=0;j<5;j++)for(var i=0;i<5;i++){var c=STAR[j][i];if(c==='.')continue;cx.fillStyle=c==='2'?(hov?'#FFFFFF':'#FFFFFF'):(hov?'#F08A3C':'#C9E83A');
-        if(pulse&&c==='1'&&(i+j)%2)cx.fillStyle='#17284F';cx.fillRect(ox+i*sc,oy+j*sc,sc,sc)}}
-    requestAnimationFrame(draw)})(performance.now());
-}
 })();
 </script>
 </body>
