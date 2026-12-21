@@ -1553,6 +1553,20 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 
 .foot2__ground{margin-top:0}
 .foot2__bar{border-top:0;padding-top:26px}
+
+/* ===== v9: mobile — nothing floats over text ===== */
+.wa-fab{transition:transform .35s var(--ease),box-shadow .3s var(--ease),opacity .3s,translate .35s var(--ease)}
+@media(max-width:700px){
+  .wa-fab{width:46px;height:46px;right:10px;bottom:92px;border-width:2px;box-shadow:-3px 3px 0 #0C1427;opacity:.96}
+  .wa-fab svg{width:26px;height:26px}
+  .wa-fab::after{display:none}
+  .wa-fab.away{translate:70px 0;opacity:0;pointer-events:none}
+  .about .wrap>.px-sp{display:none}
+  .about__id--art .about__id-role{font-size:clamp(10px,2.9vw,12px);padding:8px 10px;min-height:4.6em}
+  .foot2__scene .px-sp:nth-child(even){display:none}
+  .foot2__scene{padding:0 6vw}
+}
+.hero__scroll.cue,.cue{min-width:44px}
 </style>
 </head>
 <body>
@@ -2731,6 +2745,15 @@ if(rk)rk.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced
 var ck=document.getElementById('foot-clock');
 function tick(){if(!ck)return;try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());ck.textContent=f}catch(e){ck.textContent='--:--'}}
 tick();setInterval(tick,20000);
+})();
+</script>
+<script>
+/* mobile: tuck the WhatsApp button away while scrolling down so it never sits on text */
+(function(){var f=document.querySelector('.wa-fab');if(!f||!matchMedia('(max-width:700px)').matches)return;
+var last=scrollY,t;
+addEventListener('scroll',function(){var y=scrollY,atEnd=innerHeight+y>=document.documentElement.scrollHeight-40;
+  if(y>last+6&&y>200&&!atEnd)f.classList.add('away');else if(y<last-6||atEnd||y<200)f.classList.remove('away');
+  last=y;clearTimeout(t);t=setTimeout(function(){if(scrollY<document.documentElement.scrollHeight-innerHeight-40&&scrollY>200)return;f.classList.remove('away')},1200)},{passive:true});
 })();
 </script>
 </body>
