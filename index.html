@@ -8,7 +8,7 @@
 <meta name="description" content="Eng. Seif Amr (سيف عمرو) portfolio — Product &amp; UX Designer, Researcher and Writer in Cairo. سيف عمرو، مصمم منتجات وتجربة مستخدم وباحث وكاتب. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.href=window.self.location.href}catch(e){}}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BS0pcYmstpqC3zI+ewCparEjSRD4jPlR/Zf3puYmepA=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-OwGQUliik56TvzmW6oV1F+wha0FaOb9n/63Lwgb2RJM=' 'sha256-XVK+muGVHlG88BdnCRwpKIzO6XX0U+SM2AfJ3CZKQEc=' 'sha256-f+ftpfSN7mHGJkvIJAGwfK8qbzGFK5lT8frLC2lSpNc=' 'sha256-fa4DFA0Dl+eX7m5TBCpAiC4M1C5SC95jR95z4glty7I=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-rLUhSRxzUkLfKZjnxWmfu8AsBx4feBBZbpqJLG7lBtI=' 'sha256-trqA7UUFSnsGZiKaKQgn/his7Y1+ghb7eDLTib0LB5Q='; style-src 'self' 'sha256-zsrn3XbLovDldBTUb9jAR4GdxaBbQQQpRg8HNDLJdp8='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5aHIjHesk16DDcBbGwR4sAjlXENcwWs1N9oQMMtNqb4=' 'sha256-BS0pcYmstpqC3zI+ewCparEjSRD4jPlR/Zf3puYmepA=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-XVK+muGVHlG88BdnCRwpKIzO6XX0U+SM2AfJ3CZKQEc=' 'sha256-f+ftpfSN7mHGJkvIJAGwfK8qbzGFK5lT8frLC2lSpNc=' 'sha256-fa4DFA0Dl+eX7m5TBCpAiC4M1C5SC95jR95z4glty7I=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-trqA7UUFSnsGZiKaKQgn/his7Y1+ghb7eDLTib0LB5Q='; style-src 'self' 'sha256-lr+at7csJZ4l3sePBXNqv9cQEvbWgTgyBLKIv2DXGDA='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Seif Amr Abubakr">
@@ -1108,16 +1108,7 @@ p,.card p,.sec-sub,.about__body,.tk__body li,.cert__by{text-wrap:pretty}
 @media(min-width:701px){.stn--now .stn__pop{translate:-14% 0}}
 
 /* ====================== TOUCH ====================== */
-@media(hover:none){
-  .btn:hover{transform:none;box-shadow:-4px 5px 0 var(--sh,var(--coral))}
-  .card__btn:hover .card__cover{transform:none;box-shadow:-10px 10px 0 var(--sh),var(--shadow-soft)}
-  .card__btn:hover .card__cover img{transform:none}
-  .card__btn:hover .card__meta{transform:none}
-  .card__go{opacity:1;transform:none}
-  .cert:hover{rotate:var(--t,0deg);transform:none;box-shadow:-7px 8px 0 var(--c)}
-  .way__list li:hover,.hero__proof li:hover{transform:none}
-  .stats--playful .stat:hover{transform:none;box-shadow:none}
-}
+@media(hover:none){.card__go{opacity:1;transform:none}}
 
 /* ====================== RESPONSIVE ====================== */
 @media(max-width:1000px){
@@ -1470,7 +1461,7 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 /* ===== v5: simpler badges, hero floaters, pixel cursor ===== */
 .card__src i{display:none}
 .hero-fl{position:absolute;z-index:3;left:0;top:0;display:block;image-rendering:pixelated;pointer-events:none;will-change:translate,rotate;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.35))}
-.hero-fl-zone{display:none;position:relative;height:200px;width:min(100%,360px);margin:14px auto 0;pointer-events:none}
+.hero-fl-zone{display:none;position:relative;height:190px;width:min(100%,360px);margin:14px auto 0;pointer-events:none}
 @media(max-width:1000px){.hero-fl-zone{display:block}}
 
 /* ===== v6: ticket sprites, dotted shadows, WhatsApp, form ===== */
@@ -1570,6 +1561,10 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
   .foot2__scene{padding:0 6vw}
 }
 .hero__scroll.cue,.cue{min-width:44px}
+
+/* proof logos: last row centred under the rest; tap = hover on touch */
+.hero__proof ul{display:flex!important;flex-wrap:wrap;justify-content:center}
+.sec-head,.way__list li,.hero__proof li,.cert,.links li,.card__btn,.btn{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -2700,10 +2695,10 @@ if(tkEl){var tw=document.createElement('div');tw.className='tkw';tw.style.positi
 /* ---- hero floaters: desktop = 3 right + 2 left around the title; mobile = 3 on top, 2 centred below ---- */
 var hero=document.getElementById('home'),zone=document.getElementById('hero-fl-zone');
 if(hero&&!reduce){
-  var cfg=[['ai',7,.86,.2,0,.2,.24],['flow',7,.92,.5,1.3,.5,.24],['flutter',7,.8,.74,2.1,.8,.24],['wire',6,.1,.3,.7,.34,.74],['btn',7,.16,.68,1.9,.66,.74]];
+  var cfg=[['ai',7,.86,.2,0,.14,-1],['flow',7,.92,.5,1.3,.5,.8],['flutter',7,.8,.74,2.1,.86,-1],['wire',6,.1,.3,.7,.14,.3],['btn',7,.16,.68,1.9,.86,.3]];
   var fl=cfg.map(function(c){var t=document.createElement('div');t.innerHTML=svg(c[0],c[1],'hero-fl');var e=t.firstChild;hero.appendChild(e);
     return {e:e,w:parseFloat(e.getAttribute('width')),h:parseFloat(e.getAttribute('height')),fx:c[2],fy:c[3],mx:c[5],my:c[6],ph:c[4],ox:0,oy:0,vx:0,vy:0}});
-  var mx=-999,my=-999;
+  var wm=document.getElementById('wordmark'),mx=-999,my=-999;
   function setP(x,y){var r=hero.getBoundingClientRect();mx=x-r.left;my=y-r.top}
   hero.addEventListener('pointermove',function(e){setP(e.clientX,e.clientY)},{passive:true});
   hero.addEventListener('pointerleave',function(){mx=my=-999});
@@ -2715,7 +2710,7 @@ if(hero&&!reduce){
   (function loop(now){var t=(now-t0)/1000,r=hero.getBoundingClientRect(),mob=innerWidth<=1000,zr=mob&&zone?zone.getBoundingClientRect():null,R=mob?110:190;
     fl.forEach(function(f){
       var w=f.w,h=f.h,bx,by;
-      if(mob&&zr){bx=zr.left-r.left+zr.width*f.mx-w/2;by=zr.top-r.top+zr.height*f.my-h/2}
+      if(mob&&zr){bx=(f.my<0?r.width:zr.width)*f.mx+(f.my<0?0:zr.left-r.left)-w/2;by=f.my<0?Math.max(46,(wm?wm.getBoundingClientRect().top-r.top:100)-26)-h/2:zr.top-r.top+zr.height*f.my-h/2}
       else{bx=r.width*f.fx-w/2;by=r.height*f.fy-h/2}
       by+=Math.sin(t*1.1+f.ph)*(mob?6:9);var bxx=bx+Math.cos(t*.8+f.ph)*(mob?3:5);
       var cx=bxx+f.ox+w/2,cy=by+f.oy+h/2,dx=cx-mx,dy=cy-my,d=Math.sqrt(dx*dx+dy*dy)||1;
@@ -2732,6 +2727,7 @@ if(hero&&!reduce){
 </script>
 <script>
 window.__t0=Date.now();
+document.addEventListener('touchstart',function(){},{passive:true,capture:true});
 addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[target=_blank]').forEach(function(a){a.rel='noopener noreferrer'})});
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-rm'))t.remove()},true);
 </script>
