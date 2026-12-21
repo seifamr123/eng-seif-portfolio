@@ -6,7 +6,9 @@
 <title>سيف عمرو | Eng. Seif Portfolio</title>
 <meta name="claude:search" content="Portfolio website of Seif Amr, a product and UX designer, researcher and writer. Browse selected UX/UI case studies, an interactive experience treasure map, certificates and a contact form. Arabic right-to-left, dark navy and lime design.">
 <meta name="description" content="Eng. Seif Amr (سيف عمرو) portfolio — Product &amp; UX Designer, Researcher and Writer in Cairo. سيف عمرو، مصمم منتجات وتجربة مستخدم وباحث وكاتب. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.href=window.self.location.href}catch(e){}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BS0pcYmstpqC3zI+ewCparEjSRD4jPlR/Zf3puYmepA=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-OwGQUliik56TvzmW6oV1F+wha0FaOb9n/63Lwgb2RJM=' 'sha256-XVK+muGVHlG88BdnCRwpKIzO6XX0U+SM2AfJ3CZKQEc=' 'sha256-f+ftpfSN7mHGJkvIJAGwfK8qbzGFK5lT8frLC2lSpNc=' 'sha256-fa4DFA0Dl+eX7m5TBCpAiC4M1C5SC95jR95z4glty7I=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-rLUhSRxzUkLfKZjnxWmfu8AsBx4feBBZbpqJLG7lBtI=' 'sha256-trqA7UUFSnsGZiKaKQgn/his7Y1+ghb7eDLTib0LB5Q='; style-src 'self' 'sha256-zsrn3XbLovDldBTUb9jAR4GdxaBbQQQpRg8HNDLJdp8='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Seif Amr Abubakr">
@@ -1468,7 +1470,8 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 /* ===== v5: simpler badges, hero floaters, pixel cursor ===== */
 .card__src i{display:none}
 .hero-fl{position:absolute;z-index:3;left:0;top:0;display:block;image-rendering:pixelated;pointer-events:none;will-change:translate,rotate;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.35))}
-@media(max-width:1000px){.hero-fl{display:none}}
+.hero-fl-zone{display:none;position:relative;height:200px;width:min(100%,360px);margin:14px auto 0;pointer-events:none}
+@media(max-width:1000px){.hero-fl-zone{display:block}}
 
 /* ===== v6: ticket sprites, dotted shadows, WhatsApp, form ===== */
 @media(max-width:1300px){.tkx{scale:.8}.tkx:nth-of-type(1){right:-34px!important}}
@@ -1758,6 +1761,7 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
       <p class="hero__proof-t">عملت مع</p>
       <ul id="hero-proof"></ul>
     </div>
+    <div class="hero-fl-zone" id="hero-fl-zone" aria-hidden="true"></div>
     <a class="hero__scroll cue" href="#work" aria-label="انتقل إلى الأعمال"><span></span></a>
   </div>
 
@@ -1886,9 +1890,9 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 
     <div class="contact__grid">
       <form class="form rv" id="form" novalidate>
-        <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
-        <div class="field"><label for="f-mail">البريد الإلكتروني</label><input id="f-mail" name="email" type="email" dir="ltr" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail" role="alert"></p></div>
-        <div class="field"><label for="f-msg">رسالتك</label><textarea id="f-msg" name="msg" rows="4" placeholder="مثال: أحتاج إلى تصميم لوحة تحكم لمنتج جديد…" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg" role="alert"></p></div>
+        <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" maxlength="80" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+        <div class="field"><label for="f-mail">البريد الإلكتروني</label><input id="f-mail" name="email" maxlength="120" type="email" dir="ltr" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail" role="alert"></p></div>
+        <div class="field"><label for="f-msg">رسالتك</label><textarea id="f-msg" name="msg" maxlength="2000" rows="4" placeholder="مثال: أحتاج إلى تصميم لوحة تحكم لمنتج جديد…" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg" role="alert"></p></div>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--lime magnetic" type="submit"><svg class="ic"><use href="#i-send"/></svg> إرسال الرسالة</button>
         <p class="form__hint">ستصلني رسالتك مباشرة على بريدي، من غير ما تفتح تطبيق البريد.</p>
         <p class="form__note" id="note" role="status"></p>
@@ -2176,7 +2180,7 @@ $$('.split').forEach(function(h){
 var grid=$('#grid'),filtersEl=$('#filters'),curF='all';
 function arCount(n){return n===1?'مشروع واحد':n===2?'مشروعان':n+' مشاريع'}
 grid.innerHTML=D.projects.map(function(p,i){
-  var img=p.image?'<img src="'+p.image+'" alt="'+(p.alt||'')+'" loading="lazy"'+(p.fit?' style="object-fit:'+p.fit+'"':'')+' onerror="this.remove()">':'';
+  var img=p.image?'<img src="'+p.image+'" alt="'+(p.alt||'')+'" loading="lazy"'+(p.fit?' style="object-fit:'+p.fit+'"':'')+' data-rm="1">':'';
   var cvStyle=p.fit?' style="background:#fff"':'';
   var src=p.link?(/behance/.test(p.link)?'Behance':'Notion'):'';
   var badge=p.status?'<span class="card__src card__src--wip"><i></i>'+p.status+'</span>':(src?'<span class="card__src"><i></i>دراسة حالة · '+src+'</span>':'');
@@ -2227,7 +2231,7 @@ grid.addEventListener('click',function(e){
   var b=e.target.closest('.card__btn');if(!b)return;
   var p=D.projects.filter(function(x){return x.id===b.dataset.id})[0];if(!p)return;
   lastBtn=b;
-  $('#dlg-cover').innerHTML='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+p.cover+'</svg>'+(p.image?'<img src="'+p.image+'" alt="'+(p.alt||'')+'"'+(p.fit?' style="object-fit:'+p.fit+'"':'')+' onerror="this.remove()">':'');
+  $('#dlg-cover').innerHTML='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+p.cover+'</svg>'+(p.image?'<img src="'+p.image+'" alt="'+(p.alt||'')+'"'+(p.fit?' style="object-fit:'+p.fit+'"':'')+' data-rm="1">':'');
   $('#dlg-cover').style.background=p.bg||(p.fit?'#fff':'');
   $('#dlg-cat').innerHTML=ic(p.icon)+p.catLabel+(p.status?' · '+p.status:'');
   $('#dlg-t').innerHTML='<bdi>'+p.name+'</bdi>';
@@ -2250,7 +2254,7 @@ var PTS={
   tall:{w:400,h:740,p:[[290,236],[110,334],[290,442],[110,548],[255,652]],ship:[170,84]}
 };
 var mapEl=$('#map'),svg=$('#mapsvg'),stns=$('#stns'),ticket=$('#ticket'),curSt=N-1,mode='';
-function lg(e,c){return '<span class="lg '+(c||'')+'" style="--c:'+e.color+'"><b>'+e.mono+'</b>'+(e.logo?'<img src="'+e.logo+'" alt="شعار '+(e.en||e.co)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span>'}
+function lg(e,c){return '<span class="lg '+(c||'')+'" style="--c:'+e.color+'"><b>'+e.mono+'</b>'+(e.logo?'<img src="'+e.logo+'" alt="شعار '+(e.en||e.co)+'" loading="lazy" referrerpolicy="no-referrer" data-rm="1">':'')+'</span>'}
 function seg(a,b){
   if(mode==='tall'){var my=(a[1]+b[1])/2;return 'M'+a[0]+' '+a[1]+' C'+a[0]+' '+my+' '+b[0]+' '+my+' '+b[0]+' '+b[1]}
   var mx=(a[0]+b[0])/2;return 'M'+a[0]+' '+a[1]+' C'+mx+' '+a[1]+' '+mx+' '+b[1]+' '+b[0]+' '+b[1];
@@ -2424,7 +2428,7 @@ window.addEventListener('resize',function(){var o=mode;buildMap();if(o!==mode)sh
 var _c=$('#certs');if(_c)_c.innerHTML=D.certs.map(function(c,i){
   var tilt=[-1.4,.9,-.6][i%3];
   return '<li class="cert rv" style="--c:'+c[3]+';--t:'+tilt+'deg"><i class="tape"></i>'+
-    '<div class="cert__top"><span class="lg lg--cert" style="--c:'+c[3]+'"><b>'+c[4]+'</b>'+(c[5]?'<img src="'+c[5]+'" alt="شعار '+c[1]+'" decoding="async" onerror="this.remove()">':'')+'</span></div>'+
+    '<div class="cert__top"><span class="lg lg--cert" style="--c:'+c[3]+'"><b>'+c[4]+'</b>'+(c[5]?'<img src="'+c[5]+'" alt="شعار '+c[1]+'" decoding="async" data-rm="1">':'')+'</span></div>'+
     '<div class="cert__main"><p class="cert__kind">شهادة إتمام</p><h3><bdi>'+c[0]+'</bdi></h3><p class="cert__by">من <bdi>'+c[1]+'</bdi></p></div>'+
     '<div class="cert__foot"><span class="cert__yr">'+c[2]+'</span></div></li>';
 }).join('');
@@ -2578,7 +2582,7 @@ if(roleToggle){
 (function(){
   var row=$('#iss-row'),cap=$('#iss-cap');if(!row)return;
   row.innerHTML=D.certs.map(function(c,i){
-    return '<button type="button" class="iss__b" style="--r:'+[-6,4,-3,7,-5][i%5]+'deg" data-i="'+i+'" aria-label="'+c[1]+'"><span class="lg lg--cert" style="--c:'+c[3]+'"><b>'+c[4]+'</b>'+(c[5]?'<img src="'+c[5]+'" alt="" decoding="async" onerror="this.remove()">':'')+'</span></button>';
+    return '<button type="button" class="iss__b" style="--r:'+[-6,4,-3,7,-5][i%5]+'deg" data-i="'+i+'" aria-label="'+c[1]+'"><span class="lg lg--cert" style="--c:'+c[3]+'"><b>'+c[4]+'</b>'+(c[5]?'<img src="'+c[5]+'" alt="" decoding="async" data-rm="1">':'')+'</span></button>';
   }).join('');
   function show(e){var b=e.target.closest('.iss__b');if(!b)return;var c=D.certs[+b.dataset.i];cap.innerHTML='<b><bdi>'+c[0]+'</bdi></b><br><bdi>'+c[1]+'</bdi> · '+c[2]}
   row.addEventListener('pointerover',show);row.addEventListener('focusin',show);row.addEventListener('click',show);
@@ -2600,11 +2604,17 @@ form.addEventListener('submit',function(e){
   if(!ok){note.textContent='راجع الحقول المظلّلة بالأحمر ثم أعد المحاولة.';var first=fields.filter(function(f){return f.getAttribute('aria-invalid')==='true'})[0];if(first)first.focus();return}
   var d=new FormData(form),btn=form.querySelector('button[type=submit]');
   if(d.get('_honey'))return;
+  var nm=String(d.get('name')||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80),em=String(d.get('email')||'').trim().slice(0,120),ms=String(d.get('msg')||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,2000);
+  var now=Date.now();
+  if(now-(window.__t0||now)<2500){note.textContent='لحظة من فضلك ثم أعد المحاولة.';return}
+  try{var ls=+sessionStorage.getItem('sent_at')||0;if(now-ls<30000){note.textContent='أرسلت رسالة للتو. انتظر نصف دقيقة ثم أعد المحاولة.';return}}catch(e){}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!nm||ms.length<3){note.textContent='راجع الحقول: الاسم والبريد والرسالة.';return}
+  d.set('name',nm);d.set('email',em);d.set('msg',ms);
   btn.disabled=true;note.textContent='جارٍ إرسال رسالتك…';
   fetch('https://formsubmit.co/ajax/saifbhq@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({name:d.get('name'),email:d.get('email'),message:d.get('msg'),_subject:'رسالة جديدة من '+d.get('name')+' عبر البورتفوليو',_replyto:d.get('email'),_template:'table',_captcha:'false'})})
   .then(function(r){return r.json()}).then(function(j){
-    if(j&&(j.success===true||j.success==='true')){note.textContent='وصلتني رسالتك ✓ سأرد عليك على بريدك قريبًا.';form.reset();$$('input,textarea',form).forEach(function(f){f.removeAttribute('aria-invalid')})}
+    if(j&&(j.success===true||j.success==='true')){try{sessionStorage.setItem('sent_at',String(Date.now()))}catch(e){}note.textContent='وصلتني رسالتك ✓ سأرد عليك على بريدك قريبًا.';form.reset();$$('input,textarea',form).forEach(function(f){f.removeAttribute('aria-invalid')})}
     else throw new Error('fail')})
   .catch(function(){note.innerHTML='تعذّر الإرسال الآن. جرّب مرة أخرى أو راسلني على <a href="mailto:saifbhq@gmail.com" style="text-decoration:underline">saifbhq@gmail.com</a>.'})
   .then(function(){btn.disabled=false});
@@ -2687,29 +2697,43 @@ function sideSprites(host,list){if(!host||reduce)return;host.style.position='rel
 var tkEl=document.getElementById('ticket');
 if(tkEl){var tw=document.createElement('div');tw.className='tkw';tw.style.position='relative';tkEl.parentNode.insertBefore(tw,tkEl);tw.appendChild(tkEl);
   if(!reduce)sideSprites(tw,[['wire',5,'top:calc(50% - 44px);right:-74px',0,'hm tkx'],['search',5,'bottom:18%;left:-70px',.8,'hm tkx']])}
-/* ---- hero floaters: 3 right (AI, product design, filters), 2 left (UX, layers) ---- */
-var hero=document.getElementById('home');
+/* ---- hero floaters: desktop = 3 right + 2 left around the title; mobile = 3 on top, 2 centred below ---- */
+var hero=document.getElementById('home'),zone=document.getElementById('hero-fl-zone');
 if(hero&&!reduce){
-  var cfg=[['ai',7,.86,.2,0],['flow',7,.92,.5,1.3],['flutter',7,.8,.74,2.1],['wire',6,.1,.3,.7],['btn',7,.16,.68,1.9]];
-  var fl=cfg.map(function(c){var t=document.createElement('div');t.innerHTML=svg(c[0],c[1],'hero-fl');var e=t.firstChild;hero.appendChild(e);return {e:e,fx:c[2],fy:c[3],ph:c[4],ox:0,oy:0,vx:0,vy:0}});
+  var cfg=[['ai',7,.86,.2,0,.2,.24],['flow',7,.92,.5,1.3,.5,.24],['flutter',7,.8,.74,2.1,.8,.24],['wire',6,.1,.3,.7,.34,.74],['btn',7,.16,.68,1.9,.66,.74]];
+  var fl=cfg.map(function(c){var t=document.createElement('div');t.innerHTML=svg(c[0],c[1],'hero-fl');var e=t.firstChild;hero.appendChild(e);
+    return {e:e,w:parseFloat(e.getAttribute('width')),h:parseFloat(e.getAttribute('height')),fx:c[2],fy:c[3],mx:c[5],my:c[6],ph:c[4],ox:0,oy:0,vx:0,vy:0}});
   var mx=-999,my=-999;
-  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+  function setP(x,y){var r=hero.getBoundingClientRect();mx=x-r.left;my=y-r.top}
+  hero.addEventListener('pointermove',function(e){setP(e.clientX,e.clientY)},{passive:true});
   hero.addEventListener('pointerleave',function(){mx=my=-999});
+  /* touch = the mobile "hover": the sprites hop away from your finger */
+  hero.addEventListener('touchstart',function(e){var t=e.touches[0];if(t)setP(t.clientX,t.clientY)},{passive:true});
+  hero.addEventListener('touchmove',function(e){var t=e.touches[0];if(t)setP(t.clientX,t.clientY)},{passive:true});
+  ['touchend','touchcancel'].forEach(function(n){hero.addEventListener(n,function(){setTimeout(function(){mx=my=-999},350)},{passive:true})});
   var t0=performance.now();
-  (function loop(now){var t=(now-t0)/1000,r=hero.getBoundingClientRect();
+  (function loop(now){var t=(now-t0)/1000,r=hero.getBoundingClientRect(),mob=innerWidth<=1000,zr=mob&&zone?zone.getBoundingClientRect():null,R=mob?110:190;
     fl.forEach(function(f){
-      var bw=f.e.getBoundingClientRect(),w=bw.width,h=bw.height;
-      var bx=r.width*f.fx-w/2,by=r.height*f.fy-h/2+Math.sin(t*1.1+f.ph)*9,bxx=bx+Math.cos(t*.8+f.ph)*5;
+      var w=f.w,h=f.h,bx,by;
+      if(mob&&zr){bx=zr.left-r.left+zr.width*f.mx-w/2;by=zr.top-r.top+zr.height*f.my-h/2}
+      else{bx=r.width*f.fx-w/2;by=r.height*f.fy-h/2}
+      by+=Math.sin(t*1.1+f.ph)*(mob?6:9);var bxx=bx+Math.cos(t*.8+f.ph)*(mob?3:5);
       var cx=bxx+f.ox+w/2,cy=by+f.oy+h/2,dx=cx-mx,dy=cy-my,d=Math.sqrt(dx*dx+dy*dy)||1;
-      if(d<190){var k=(190-d)/190;f.vx+=dx/d*k*2.4;f.vy+=dy/d*k*2.4}
+      if(d<R){var k=(R-d)/R;f.vx+=dx/d*k*2.6;f.vy+=dy/d*k*2.6}
       f.vx+=-f.ox*.045;f.vy+=-f.oy*.045;f.vx*=.88;f.vy*=.88;f.ox+=f.vx;f.oy+=f.vy;
       f.e.style.translate=(bxx+f.ox).toFixed(1)+'px '+(by+f.oy).toFixed(1)+'px';
       f.e.style.rotate=(Math.sin(t*.9+f.ph)*4+f.vx*1.6).toFixed(1)+'deg';
+      f.e.style.scale=mob?'.62':'1';
     });
     requestAnimationFrame(loop)})(t0);
 }
 
 })();
+</script>
+<script>
+window.__t0=Date.now();
+addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[target=_blank]').forEach(function(a){a.rel='noopener noreferrer'})});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-rm'))t.remove()},true);
 </script>
 <script>
 (function(){

@@ -6,7 +6,8 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-BS0pcYmstpqC3zI+ewCparEjSRD4jPlR/Zf3puYmepA=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-OwGQUliik56TvzmW6oV1F+wha0FaOb9n/63Lwgb2RJM=' 'sha256-XVK+muGVHlG88BdnCRwpKIzO6XX0U+SM2AfJ3CZKQEc=' 'sha256-f+ftpfSN7mHGJkvIJAGwfK8qbzGFK5lT8frLC2lSpNc=' 'sha256-fa4DFA0Dl+eX7m5TBCpAiC4M1C5SC95jR95z4glty7I=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-rLUhSRxzUkLfKZjnxWmfu8AsBx4feBBZbpqJLG7lBtI=' 'sha256-trqA7UUFSnsGZiKaKQgn/his7Y1+ghb7eDLTib0LB5Q='; style-src 'self' 'sha256-zsrn3XbLovDldBTUb9jAR4GdxaBbQQQpRg8HNDLJdp8='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /og.png
   Cross-Origin-Resource-Policy: cross-origin
