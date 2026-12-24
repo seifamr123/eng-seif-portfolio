@@ -8,7 +8,7 @@
 <meta name="description" content="Eng. Seif Amr (سيف عمرو) portfolio — Product &amp; UX Designer, Researcher and Writer in Cairo. سيف عمرو، مصمم منتجات وتجربة مستخدم وباحث وكاتب. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.href=window.self.location.href}catch(e){}}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/GknOXFIbrRr46DmY+dY4Ixy96EGxoX79lh7BCga1sY=' 'sha256-3kCEfoh7pjDeDXNtHMZVQsBawriM2NOyfUmqLAO8zLk=' 'sha256-BS0pcYmstpqC3zI+ewCparEjSRD4jPlR/Zf3puYmepA=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-RYToEb/GszpN7hj1uRn2+mmLveU0jlOQ9fhwWnGaaWM=' 'sha256-TeMVBp7XgnHHPjlpLZPOoy9gepHiw1fV77BnGKdGEJo=' 'sha256-fa4DFA0Dl+eX7m5TBCpAiC4M1C5SC95jR95z4glty7I=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-xOWk6vEDaPfU0YvDO280Nio3HvvmswecUX8NbNUzPPE='; style-src 'self' 'sha256-13wiqgwfs3opxWMbuOWLuHul9r36yULxunDDsNv5k50='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/GknOXFIbrRr46DmY+dY4Ixy96EGxoX79lh7BCga1sY=' 'sha256-3kCEfoh7pjDeDXNtHMZVQsBawriM2NOyfUmqLAO8zLk=' 'sha256-BS0pcYmstpqC3zI+ewCparEjSRD4jPlR/Zf3puYmepA=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-TeMVBp7XgnHHPjlpLZPOoy9gepHiw1fV77BnGKdGEJo=' 'sha256-fa4DFA0Dl+eX7m5TBCpAiC4M1C5SC95jR95z4glty7I=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-xOWk6vEDaPfU0YvDO280Nio3HvvmswecUX8NbNUzPPE='; style-src 'self' 'sha256-CmbXiycOUaO/8iZ4kizx4pBI5EZJ3sq8DIltgylfFZ4='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Seif Amr Abubakr">
@@ -1566,40 +1566,6 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .hero__proof ul{display:flex!important;flex-wrap:wrap;justify-content:center}
 .sec-head,.way__list li,.hero__proof li,.cert,.links li,.card__btn,.btn{-webkit-tap-highlight-color:transparent}
 
-/* ===== design systems window ===== */
-.dsys{padding:clamp(70px,9vw,120px) var(--pad);color:var(--cream)}
-.win{--wc:#B9A8FF;position:relative;isolation:isolate;margin-top:clamp(26px,4vw,44px);max-width:980px;margin-inline:auto;opacity:0;translate:0 70px;rotate:-3deg;scale:.9;transition:opacity .6s,translate .9s cubic-bezier(.34,1.56,.64,1),rotate .9s cubic-bezier(.34,1.56,.64,1),scale .9s cubic-bezier(.34,1.56,.64,1)}
-.win.go{opacity:1;translate:0 0;rotate:0deg;scale:1}
-.win::before{content:"";position:absolute;inset:0;translate:-12px 14px;z-index:-1;border-radius:22px;background:radial-gradient(rgba(0,0,0,.28) 1.3px,transparent 1.7px) 0 0/8px 8px,var(--wc);transition:background-color .5s}
-.win__in{border-radius:22px;border:3px solid #17284F;background:#F3ECDC;color:#17284F;overflow:hidden;animation:winFloat 7s ease-in-out infinite}
-@keyframes winFloat{50%{transform:translateY(-6px)}}
-.win__top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#17284F;color:#F3ECDC;position:relative}
-.win__dots{display:flex;gap:6px}.win__dots i{width:11px;height:11px;border-radius:50%;background:#E5533D}.win__dots i:nth-child(2){background:#F4B63F}.win__dots i:nth-child(3){background:#5BB04A}
-.win__name{font:700 12px var(--f-head);letter-spacing:.06em;opacity:.8;margin-inline:auto}
-.win__bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(243,236,220,.15)}
-.win__bar i{display:block;height:100%;width:100%;background:var(--wc);transform-origin:right;scale:0 1}
-.win.run .win__bar i{animation:winBar 6.5s linear forwards}
-.win:hover .win__bar i,.win:focus-within .win__bar i,.win.hold .win__bar i{animation-play-state:paused}
-@keyframes winBar{from{scale:0 1}to{scale:1 1}}
-.win__tabs{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none;border-bottom:3px solid #17284F;background:#E6DDC6}
-.win__tabs::-webkit-scrollbar{display:none}
-.win__tab{flex:none;font:700 13px var(--f-head);padding:10px 16px;border-radius:12px 12px 0 0;border:2px solid transparent;border-bottom:0;color:#17284F;opacity:.7;background:transparent;cursor:pointer;min-height:44px;transition:opacity .3s,background .3s,translate .3s var(--ease)}
-.win__tab:hover{opacity:1;translate:0 -2px}
-.win__tab[aria-selected=true]{opacity:1;background:#F3ECDC;border-color:#17284F;margin-bottom:-3px}
-.win__body{padding:clamp(18px,3vw,32px)}
-.win__lead{display:grid;gap:4px;margin-bottom:20px}
-.win__lead h3{font:800 clamp(22px,3vw,30px)/1.2 var(--f-head)}
-.win__lead p{color:#3c4b6e;font-size:15px;line-height:1.7;max-width:60ch}
-.win__steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.win__step{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:14px;border-radius:16px;background:#fff;border:2px solid #17284F;position:relative;animation:stepIn .55s var(--ease) both;animation-delay:calc(var(--i)*90ms);transition:translate .3s var(--ease)}
-.win__step:hover{translate:0 -4px}
-.win__step:hover{scale:1.02}
-.win__step b{grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--wc);border:2px solid #17284F;font:800 15px var(--f-head);transition:background .5s}
-.win__step strong{font:800 15px var(--f-head)}
-.win__step span{grid-column:2;font-size:14px;line-height:1.7;color:#2b3b61}
-@keyframes stepIn{from{opacity:0;translate:-24px 8px;scale:.96}}
-@media(max-width:700px){.win__steps{grid-template-columns:1fr}.win::before{translate:-8px 10px}}
-@media(prefers-reduced-motion:reduce){.win{opacity:1;translate:none;rotate:none;scale:1;transition:none}.win__in,.win__step{animation:none}}
 </style>
 </head>
 <body>
@@ -1906,27 +1872,6 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 </section>
 
 <!-- CONTACT -->
-<!-- DESIGN SYSTEMS -->
-<section class="dsys grain-dark" id="systems" data-section aria-labelledby="dsys-t">
-  <div class="hex hex--dim" aria-hidden="true"></div>
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="sec-head__mark"><svg class="ic"><use href="#i-layout-template"/></svg></span>
-      <h2 class="split" id="dsys-t">أنظمة التصميم</h2>
-      <span class="sec-head__line"></span>
-      <span class="sec-head__count">5 أنظمة</span>
-    </header>
-    <p class="sec-sub rv">ملخّص أسس 5 أنظمة تصميم معروفة، بالترتيب نفسه لكل نظام: المبادئ، ثم الأسس، ثم المكوّنات، ثم الإتاحة.</p>
-    <div class="win" id="win">
-      <div class="win__in">
-        <div class="win__top"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__name" dir="ltr" id="win-name">design-systems</span><span class="win__bar" aria-hidden="true"><i></i></span></div>
-        <div class="win__tabs" role="tablist" aria-label="أنظمة التصميم" id="win-tabs"></div>
-        <div class="win__body" id="win-body" role="tabpanel" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="contact grain" id="contact" data-section>
   <div class="hex hex--dim" aria-hidden="true"></div>
   <div class="wrap">
@@ -2831,58 +2776,6 @@ var last=scrollY,t;
 addEventListener('scroll',function(){var y=scrollY,atEnd=innerHeight+y>=document.documentElement.scrollHeight-40;
   if(y>last+6&&y>200&&!atEnd)f.classList.add('away');else if(y<last-6||atEnd||y<200)f.classList.remove('away');
   last=y;clearTimeout(t);t=setTimeout(function(){if(scrollY<document.documentElement.scrollHeight-innerHeight-40&&scrollY>200)return;f.classList.remove('away')},1200)},{passive:true});
-})();
-</script>
-<script>
-(function(){
-var D=[
-['Material Design 3','Google','#B9A8FF','نظام مفتوح من Google يمنح الواجهة لونًا وشكلًا يتكيّفان مع المستخدم.',
- 'التخصيص والتكيّف: يتغيّر اللون والشكل مع تفضيلات المستخدم وحجم الشاشة.',
- 'ألوان ديناميكية من لون أساسي واحد، ومقياس خطوط من 5 فئات، وتباعد مبني على وحدات 4dp.',
- 'أزرار وبطاقات وشرائح وأشرطة تنقّل، ولكل مكوّن حالات واضحة: الافتراضية والتمرير والتركيز والتعطيل.',
- 'تباين ألوان مدروس، وهدف لمس لا يقل عن 48dp، وتخطيطات تتبدّل بين الشاشات الصغيرة والمتوسطة والكبيرة.'],
-['Apple HIG','Apple','#22C2F8','إرشادات Apple لتصميم التطبيقات على iOS وiPadOS وmacOS.',
- 'التركيز على المحتوى، ووضوح الهرمية، واتساق السلوك بين التطبيقات.',
- 'خط SF مع Dynamic Type، وأيقونات SF Symbols، ووضع داكن، ومناطق آمنة تتكيّف مع الجهاز.',
- 'أشرطة تنقّل وتبويب، وأوراق سفلية (Sheets)، وقوائم، وعناصر تحكم أصلية تتصرّف كما يتوقع المستخدم.',
- 'هدف لمس لا يقل عن 44×44 نقطة، ودعم VoiceOver وتكبير النص وتقليل الحركة.'],
-['IBM Carbon','IBM','#F4B63F','نظام IBM مفتوح المصدر لمنتجات المؤسسات والبيانات الكثيفة.',
- 'الكفاءة والوضوح: تساعد الواجهة على إنجاز العمل المعقّد بأقل جهد.',
- 'شبكة 2x من 16 عمودًا، وخط IBM Plex، ووحدة تباعد 8 بكسل، و4 سمات لونية: White وG10 وG90 وG100.',
- 'جداول بيانات ونماذج ورسوم بيانية جاهزة بـ React وWeb Components.',
- 'الإتاحة مدمجة في المكوّنات وفق WCAG 2.1 AA، مع دعم لوحة المفاتيح وقارئات الشاشة.'],
-['Shopify Polaris','Shopify','#5BB04A','نظام Shopify لبناء واجهات التجّار ولوحات الإدارة.',
- 'مساعدة التاجر على إنجاز مهامه بسرعة، وبتجربة متسقة داخل لوحة الإدارة.',
- 'رموز تصميم (Tokens) للألوان والمسافات والخطوط، وأيقونات خاصة، وتخطيطات متجاوبة.',
- 'جداول الفهرسة وقوائم الموارد والبطاقات والنوافذ المنبثقة والنماذج.',
- 'إرشادات للمحتوى والنبرة، ومكوّنات تدعم لوحة المفاتيح وقارئات الشاشة.'],
-['Atlassian Design','Atlassian','#F08A3C','نظام Atlassian لمنتجات الفرق مثل Jira وConfluence.',
- 'الوضوح والتعاون: واجهة تساعد الفرق على العمل معًا في مكان واحد.',
- 'رموز تصميم للون والمسافات والارتفاع (Elevation)، وسمات فاتحة وداكنة، وخطوط وأيقونات موحّدة.',
- 'أزرار وقوائم منسدلة ونوافذ حوار وجداول ديناميكية، مع أنماط جاهزة للنماذج والتنقّل.',
- 'دليل للمحتوى والنبرة، ومكوّنات تراعي إمكانية الوصول.']
-];
-var L=['المبادئ','الأسس','المكوّنات','الإتاحة'];
-var win=document.getElementById('win'),tabs=document.getElementById('win-tabs'),body=document.getElementById('win-body'),nm=document.getElementById('win-name');
-if(!win)return;
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0,bar=win.querySelector('.win__bar i');
-D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='win__tab';b.setAttribute('role','tab');b.id='wt'+i;b.textContent=d[0];b.dir='ltr';b.onclick=function(){show(i,true)};tabs.appendChild(b)});
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function show(i,user){cur=i;var d=D[i];win.style.setProperty('--wc',d[2]);nm.textContent=d[1].toLowerCase()+'/'+d[0].toLowerCase().replace(/ /g,'-');
- [].forEach.call(tabs.children,function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
- body.setAttribute('aria-labelledby','wt'+i);
- body.innerHTML='<div class="win__lead"><h3 dir="ltr" style="text-align:start">'+esc(d[0])+'</h3><p>'+esc(d[3])+'</p></div><ol class="win__steps">'+L.map(function(l,k){return '<li class="win__step" style="--i:'+k+'"><b>'+(k+1)+'</b><strong>'+l+'</strong><span>'+esc(d[4+k])+'</span></li>'}).join('')+'</ol>';
- if(user){var t=tabs.children[i];if(t.scrollIntoView&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:t.offsetLeft-tabs.clientWidth/2+t.offsetWidth/2,behavior:'smooth'})}
- restart()}
-function restart(){win.classList.remove('run');if(reduce)return;void win.offsetWidth;if(win.classList.contains('go'))win.classList.add('run')}
-bar.addEventListener('animationend',function(){show((cur+1)%D.length)});
-win.addEventListener('touchstart',function(){win.classList.add('hold')},{passive:true});
-document.addEventListener('touchstart',function(e){if(!win.contains(e.target))win.classList.remove('hold')},{passive:true});
-tabs.addEventListener('keydown',function(e){var k=e.key,n=k==='ArrowRight'?-1:k==='ArrowLeft'?1:0;if(!n)return;e.preventDefault();var i=(cur+n+D.length)%D.length;show(i,true);tabs.children[i].focus()});
-win.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=win.getBoundingClientRect();win.style.rotate=(((e.clientX-r.left)/r.width-.5)*2).toFixed(2)+'deg'},{passive:true});
-win.addEventListener('pointerleave',function(){win.style.rotate=''});
-show(0);
-new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){win.classList.add('go');restart();o.disconnect()}})},{threshold:.25}).observe(win);
 })();
 </script>
 </body>
