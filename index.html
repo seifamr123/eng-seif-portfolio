@@ -20,7 +20,7 @@
 <meta name="description" content="Eng. Seif Amr (سيف عمرو) portfolio — Product &amp; UX Designer, Researcher and Writer in Cairo. سيف عمرو، مصمم منتجات وتجربة مستخدم وباحث وكاتب. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم. ومطوّر واجهات أمامية وتطبيقات جوال بـ React Native.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.href=window.self.location.href}catch(e){}}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ef5wY+6R5dxdpYDsp6pvRencKRTePE5ug+3Rdz2Naxk=' 'sha256-F9v6TL6vVeha/lWApywjjWyXL6vJlqe6r0l9hbaBGm8=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-VYKt5Jj3/aj440LzuKGYdFi9e35dBF6MWMbtO7NBykU=' 'sha256-fqMyiCN/5Sf9flds45glU0DewhzLcgClrvJhE35WNgI=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iM1aULBWN6zeEY3NIMqBeQuoOKkkdiEG/AaCtY21Ss0=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-jxYsc8vddi2aYnPwK1XUW3oLAC+p6VHDWjHm9FVOees='; style-src 'self' 'sha256-QtvN2fCbNtLvglmzSL6gvJNEX+Cnl+NQhIBexwgDDNg='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ef5wY+6R5dxdpYDsp6pvRencKRTePE5ug+3Rdz2Naxk=' 'sha256-F9v6TL6vVeha/lWApywjjWyXL6vJlqe6r0l9hbaBGm8=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-VYKt5Jj3/aj440LzuKGYdFi9e35dBF6MWMbtO7NBykU=' 'sha256-fqMyiCN/5Sf9flds45glU0DewhzLcgClrvJhE35WNgI=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iM1aULBWN6zeEY3NIMqBeQuoOKkkdiEG/AaCtY21Ss0=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-jxYsc8vddi2aYnPwK1XUW3oLAC+p6VHDWjHm9FVOees='; style-src 'self' 'sha256-/rW4q70owN6gM0fDzu9BCUso21A3eLe+9jWpyYmYYgI='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Seif Amr Abubakr">
@@ -1576,6 +1576,41 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .grid{transition:opacity .26s var(--ease),transform .26s var(--ease)}
 .grid.swap{opacity:0;transform:translateY(14px) scale(.98)}
 .grid .card:only-child{grid-column:1/-1;max-width:760px;justify-self:center}
+
+/* ============ Professional pass: calm top bar, quieter decoration ============ */
+.nav{top:0;left:0;right:0;transform:none;max-width:none;width:100%;height:64px;padding:0 max(var(--pad),calc((100vw - 1180px)/2));gap:28px;border-radius:0;background:rgba(11,18,36,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border:0;border-bottom:1px solid rgba(243,236,220,.1);box-shadow:none;justify-content:flex-start}
+.nav__brand{padding:0;gap:12px;font:600 15px var(--f-head);letter-spacing:.01em}
+.nav__brand img{width:34px;height:34px;border:1px solid rgba(243,236,220,.35)}
+.nav__links{margin-inline:auto;gap:4px;height:100%}
+.nav__links a{height:100%;padding:0 14px;border-radius:0;font:500 14.5px/1 var(--f-head);color:rgba(243,236,220,.62)}
+.nav__links a::after{content:"";position:absolute;inset-inline:14px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--lime);transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav__links a:hover{color:var(--cream)}
+.nav__links a.on{color:var(--cream)}
+.nav__links a.on::after{transform:scaleX(1)}
+.nav__links a[data-s=contact]{display:none}
+.nav__pill{display:none}
+.nav__cta{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:10px;background:var(--cream);color:var(--dark);font:600 14px var(--f-head);transition:background .25s,transform .25s var(--ease)}
+.nav__cta:hover{background:var(--lime);transform:translateY(-1px)}
+@media(max-width:820px){
+  .nav{top:auto;left:50%;right:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;height:auto;max-width:calc(100vw - 20px);padding:5px;gap:2px;border-radius:16px;border:1px solid rgba(243,236,220,.14);background:rgba(11,18,36,.88)}
+  .nav__cta{display:none}
+  .nav__links{margin:0;height:auto}
+  .nav__links a{height:36px;padding:0;border-radius:11px}
+  .nav__links a::after{display:none}
+  .nav__links a[data-s=contact]{display:flex}
+  .nav__links a.on{background:rgba(243,236,220,.14)}
+  .nav__brand img{width:34px;height:34px}
+}
+/* quieter decoration */
+.btn{box-shadow:none;border-width:1.5px}
+.btn:hover{box-shadow:none;transform:translateY(-2px)}
+.btn--lime:hover{background:#d6f04e}
+.card:nth-child(odd) .card__cover,.card:nth-child(even) .card__cover{rotate:0deg}
+.card:nth-child(odd) .card__btn,.card:nth-child(even) .card__btn{--r:0deg}
+.hex--glow{opacity:.45}
+.fab,.wa-fab{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.chip.on,.mode.on{box-shadow:none;transform:none}
+.chip.on{background:var(--cream);color:var(--dark)}
 </style>
 </head>
 <body>
@@ -1747,6 +1782,7 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
     <a href="#education" data-s="education"><svg class="ic"><use href="#i-graduation-cap"/></svg><span>الشهادات</span></a>
     <a href="#contact" data-s="contact"><svg class="ic"><use href="#i-mail"/></svg><span>تواصل</span></a>
   </nav>
+  <a class="nav__cta" href="#contact">تواصل معي</a>
 </header>
 
 <main>
