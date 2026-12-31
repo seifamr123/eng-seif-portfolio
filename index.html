@@ -20,7 +20,7 @@
 <meta name="description" content="Eng. Seif Amr (سيف عمرو) portfolio — Product &amp; UX Designer, Researcher and Writer in Cairo. سيف عمرو، مصمم منتجات وتجربة مستخدم وباحث وكاتب. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم. ومطوّر واجهات أمامية وتطبيقات جوال بـ React Native.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.href=window.self.location.href}catch(e){}}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ef5wY+6R5dxdpYDsp6pvRencKRTePE5ug+3Rdz2Naxk=' 'sha256-F9v6TL6vVeha/lWApywjjWyXL6vJlqe6r0l9hbaBGm8=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-VYKt5Jj3/aj440LzuKGYdFi9e35dBF6MWMbtO7NBykU=' 'sha256-fqMyiCN/5Sf9flds45glU0DewhzLcgClrvJhE35WNgI=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-hqEtvT7ogFIZHp+lde5rRkfc9XZEOcfR2QSBaKF2xMk=' 'sha256-iM1aULBWN6zeEY3NIMqBeQuoOKkkdiEG/AaCtY21Ss0=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-jxYsc8vddi2aYnPwK1XUW3oLAC+p6VHDWjHm9FVOees='; style-src 'self' 'sha256-DaQVmukwE1kF/gfw+3FtDfJwRJ5WsRqQaJrIH9X1xDI='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8TDc+Cauyd7Nrvvysif8pX6t+LSYR/XMIf4FHbbEZxs=' 'sha256-Ef5wY+6R5dxdpYDsp6pvRencKRTePE5ug+3Rdz2Naxk=' 'sha256-F9v6TL6vVeha/lWApywjjWyXL6vJlqe6r0l9hbaBGm8=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-VYKt5Jj3/aj440LzuKGYdFi9e35dBF6MWMbtO7NBykU=' 'sha256-fqMyiCN/5Sf9flds45glU0DewhzLcgClrvJhE35WNgI=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iM1aULBWN6zeEY3NIMqBeQuoOKkkdiEG/AaCtY21Ss0=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-jxYsc8vddi2aYnPwK1XUW3oLAC+p6VHDWjHm9FVOees=' 'sha256-qsQ6hhhSX/uXSxF/tnL3SpZlId6dqIFmsvYzR5mkQ30='; style-src 'self' 'sha256-J7R1n/9/kggSuTnlJS0YMNIYSDS5hcpLsVUkVsgHY/0='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Seif Amr Abubakr">
@@ -1619,6 +1619,22 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .snowcap.hit{pointer-events:auto;cursor:pointer}
 .snowchunk{position:absolute;z-index:61;pointer-events:none;border-radius:50%;background:#F6FAFF;box-shadow:inset -1px -2px 0 #BFD3EC}
 @media(prefers-reduced-motion:reduce){#snow,.snowcap,.snowchunk{display:none!important}}
+
+/* nav v2: no photo/CTA, language switch */
+.nav__brand span{font:600 15px var(--f-head);letter-spacing:.01em}
+.nav__links a[data-s=contact]{display:flex}
+.nav__lang{height:34px;min-width:50px;padding:0 12px;border-radius:9px;border:1px solid rgba(243,236,220,.22);background:transparent;color:var(--cream);font:600 13px var(--f-head);letter-spacing:.04em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.nav__lang:hover{background:var(--cream);color:var(--dark);border-color:var(--cream)}
+@media(max-width:820px){.nav__brand{display:none}.nav__lang{height:36px;min-width:40px;padding:0 8px;border-radius:11px;font-size:12px;margin-inline-start:2px}}
+/* snow v2 */
+.snowcap{display:none}
+.snowcap svg{filter:none}
+.snowcap.hit,.snowcap{pointer-events:auto;cursor:pointer}
+
+/* English (LTR) fixes */
+html[lang=en] .sec-head,html[lang=en] .sec-head *,html[lang=en] h2{direction:ltr!important}
+html[lang=en] body{letter-spacing:0}
+html[lang=en] #contact h2{font-size:clamp(28px,6vw,68px)!important}
 </style>
 </head>
 <body>
@@ -1778,7 +1794,6 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 <!-- NAV -->
 <header class="nav" id="nav">
   <a class="nav__brand" href="#home" aria-label="Seif Amr، الرئيسية">
-    <img class="nav__mono nav__photo" src="data:image/jpeg;base64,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" alt="" width="40" height="40">
     <span dir="ltr">Seif Amr</span>
   </a>
   <nav class="nav__links" id="navlinks" aria-label="التنقل الرئيسي">
@@ -1790,7 +1805,7 @@ html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
     <a href="#education" data-s="education"><svg class="ic"><use href="#i-graduation-cap"/></svg><span>الشهادات</span></a>
     <a href="#contact" data-s="contact"><svg class="ic"><use href="#i-mail"/></svg><span>تواصل</span></a>
   </nav>
-  <a class="nav__cta" href="#contact">تواصل معي</a>
+  <button class="nav__lang" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
 </header>
 
 <main>
@@ -2905,82 +2920,184 @@ addEventListener('scroll',function(){var y=scrollY,atEnd=innerHeight+y>=document
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var mob=matchMedia('(max-width:820px)').matches,dpr=Math.min(devicePixelRatio||1,2);
 var cv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-var cx=cv.getContext('2d'),W=0,H=0,fl=[],N=mob?38:80;
+var cx=cv.getContext('2d'),W=0,H=0,fl=[],N=mob?36:76,mx=-999,my=-999,surf=[];
 function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 size();addEventListener('resize',size);
-function mk(top){return{x:Math.random()*W,y:top?-10:Math.random()*H,r:1+Math.random()*2.6,v:.35+Math.random()*.9,p:Math.random()*6.3,s:.4+Math.random()*.9}}
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerleave',function(){mx=my=-999});
+function mk(top){return{x:Math.random()*W,y:top?-10:Math.random()*H,r:1+Math.random()*2.4,v:.35+Math.random()*.85,p:Math.random()*6.3,s:.4+Math.random()*.9,vx:0,vy:0}}
 for(var i=0;i<N;i++)fl.push(mk(false));
-var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)last=performance.now()});
-var last=performance.now();
+var run=true,last=performance.now();
+document.addEventListener('visibilitychange',function(){run=!document.hidden;last=performance.now()});
 function tick(t){
   requestAnimationFrame(tick);if(!run)return;
   var dt=Math.min(t-last,50)/16.7;last=t;
   cx.clearRect(0,0,W,H);
   for(var i=0;i<fl.length;i++){var f=fl[i];
-    f.y+=f.v*dt;f.p+=.015*dt*f.s;f.x+=Math.sin(f.p)*.45*dt*f.s;
-    if(f.y>H+8||f.x<-10||f.x>W+10){fl[i]=mk(true);continue}
+    var dx=f.x-mx,dy=f.y-my,d2=dx*dx+dy*dy;
+    if(d2<12100){var d=Math.sqrt(d2)||1,k=(1-d/110)*1.3;f.vx+=dx/d*k;f.vy+=dy/d*k*.6}
+    f.vx*=.93;f.vy*=.93;f.p+=.015*dt*f.s;
+    f.x+=(Math.sin(f.p)*.4*f.s+f.vx)*dt;f.y+=(f.v+f.vy)*dt;
+    if(f.y>H+8||f.y<-60||f.x<-20||f.x>W+20){fl[i]=mk(true);continue}
+    var hit=false;
+    for(var j=0;j<surf.length;j++){var s=surf[j],top=s.y-s.s.h*.55;
+      if(f.vy<.5&&f.x>s.x0+s.w*.08&&f.x<s.x1-s.w*.08&&f.y>top-1&&f.y<top+5){s.s.h=Math.min(s.s.max,s.s.h+s.s.gain);hit=true;break}}
+    if(hit){fl[i]=mk(true);continue}
     cx.globalAlpha=.55+f.r/6;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);
     cx.fillStyle='#fff';cx.fill();cx.lineWidth=.7;cx.strokeStyle='rgba(90,120,170,.35)';cx.stroke();
   }
   cx.globalAlpha=1;
-  caps(dt);
+  frame(dt);
 }
-/* ---- snow piles on cards and the name ---- */
-var st=new WeakMap(),list=[];
-function targets(){
-  var a=[].slice.call(document.querySelectorAll('.card')),w=document.getElementById('wordmark');
-  if(w)a.push(w);return a;
-}
-function seed(n){var o=[];for(var i=0;i<40;i++)o.push(Math.random());return o}
-function getS(el){
-  var s=st.get(el);
-  if(!s){var wm=el.id==='wordmark';
-    s={el:el,h:wm?6:4,max:wm?22:26,rate:wm?1.1:1.5,n:seed(),box:null,last:-1,w:0,wm:wm};
-    var b=document.createElement('div');b.className='snowcap';b.setAttribute('aria-hidden','true');
-    b.innerHTML='<svg preserveAspectRatio="none"><path fill="#F6FAFF"/><path fill="#DCE8F7" opacity=".7"/></svg>';
-    document.body.appendChild(b);s.box=b;s.p1=b.querySelectorAll('path')[0];s.p2=b.querySelectorAll('path')[1];
-    var go=function(e){melt(s)};b.addEventListener('mouseenter',go);b.addEventListener('pointerdown',go);
-    st.set(el,s);list.push(s);
-  }
-  return s;
+/* ---------- snow piles ---------- */
+var reg=new WeakMap(),all=[],lettersFor=null,letters=[];
+function noise(){var o=[];for(var i=0;i<4;i++)o.push(Math.random()*6.28);return o}
+function make(key,max,rate,gain,round){
+  var s={h:0,max:max,rate:rate,gain:gain,round:round,n:noise(),last:-1,w:0};
+  var b=document.createElement('div');b.className='snowcap';b.setAttribute('aria-hidden','true');
+  b.innerHTML='<svg preserveAspectRatio="none"><defs><linearGradient id="sg'+all.length+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F7"/></linearGradient></defs><path class="sh" fill="#A9C2E3"/><path class="sm" fill="url(#sg'+all.length+')"/></svg>';
+  document.body.appendChild(b);s.box=b;s.sh=b.querySelector('.sh');s.sm=b.querySelector('.sm');s.id='sg'+all.length;
+  b.addEventListener('mouseenter',function(){melt(s)});b.addEventListener('pointerdown',function(){melt(s)});
+  all.push(s);reg.set(key,s);return s;
 }
 function draw(s,w){
-  var h=s.h,n=Math.max(6,Math.round(w/16)),bh=h+4,pts=[],i;
-  for(i=0;i<=n;i++){var k=(i===0||i===n)?.25:1,y=bh-4-h*(.5+.5*s.n[i%40])*k;pts.push([i*w/n,Math.max(1,y)])}
-  var d='M0,'+bh+' L'+pts[0][0]+','+pts[0][1];
-  for(i=1;i<pts.length;i++){var mx=(pts[i-1][0]+pts[i][0])/2,my=(pts[i-1][1]+pts[i][1])/2;d+=' Q'+pts[i-1][0].toFixed(1)+','+pts[i-1][1].toFixed(1)+' '+mx.toFixed(1)+','+my.toFixed(1)}
-  d+=' L'+w+','+pts[n][1]+' L'+w+','+bh+' Z';
-  s.p1.setAttribute('d',d);
-  s.p2.setAttribute('d',d);s.p2.setAttribute('transform','translate(0,'+Math.min(5,h/4)+')');
+  var h=s.h,bh=h+6,N=30,pts=[],ph=s.n,p=s.round?.8:.55;
+  for(var i=0;i<=N;i++){
+    var t=i/N,env=Math.pow(Math.sin(Math.PI*t),p),lump=s.round?1:(.78+.22*(Math.sin(t*9+ph[0])*.5+Math.sin(t*17+ph[1])*.3+.2));
+    pts.push([t*w,bh-4-h*env*lump])
+  }
+  var d='M0,'+(bh-4);for(i=0;i<pts.length;i++)d+=' L'+pts[i][0].toFixed(1)+','+pts[i][1].toFixed(1);
+  d+=' L'+w+','+(bh-4)+' Q'+(w/2)+','+(bh+1)+' 0,'+(bh-4)+' Z';
+  s.sm.setAttribute('d',d);s.sh.setAttribute('d',d);s.sh.setAttribute('transform','translate(0,2.5)');
   s.box.firstChild.setAttribute('viewBox','0 0 '+w+' '+bh);
 }
-function caps(dt){
-  var els=targets(),vh=innerHeight,sy=scrollY,sx=scrollX;
-  for(var i=0;i<els.length;i++){
-    var el=els[i],s=getS(el),r=el.getBoundingClientRect(),hide=r.width<20||(el.classList.contains('card')&&!el.classList.contains('in'));
-    if(hide||r.bottom<-80||r.top>vh+80){s.box.style.display='none';continue}
-    if(r.top>-20&&r.top<vh)s.h=Math.min(s.max,s.h+s.rate*dt/60);
-    var inset=s.wm?r.width*.06:10,w=Math.round(r.width-inset*2),h=Math.round(s.h);
-    if(h<3){s.box.style.display='none';continue}
-    var b=s.box;b.style.display='block';b.className='snowcap hit';
-    b.style.width=w+'px';b.style.height=(h+4)+'px';
-    b.style.left=(r.left+sx+inset)+'px';b.style.top=(r.top+sy-h)+'px';
-    if(h!==s.last||w!==s.w){draw(s,w);s.last=h;s.w=w}
+function wmLetters(){
+  var wm=document.getElementById('wordmark'),svg=wm&&wm.querySelector('svg');if(!svg)return[];
+  if(lettersFor!==svg){
+    lettersFor=svg;var cols={},top={},i,t=svg.querySelectorAll('.t');
+    for(i=0;i<t.length;i++){var x=+t[i].getAttribute('data-x'),y=+t[i].getAttribute('data-y');if(y>6)continue;cols[x]=1;if(y===0)top[x]=1}
+    var xs=Object.keys(cols).map(Number).sort(function(a,b){return a-b}),runs=[],cur=null;
+    xs.forEach(function(x){if(cur&&x===cur[1]+1)cur[1]=x;else{cur=[x,x];runs.push(cur)}});
+    letters=runs.map(function(r){
+      var best=null,c=null;for(var x=r[0];x<=r[1];x++){if(top[x]){if(c&&x===c[1]+1)c[1]=x;else{c=[x,x]}if(!best||c[1]-c[0]>best[1]-best[0])best=c}}
+      return best||r}).filter(function(r){return r[1]-r[0]>=1});
+    letters.forEach(function(l,k){l.key={}});
+  }
+  return letters.map(function(l){return{c0:l[0],c1:l[1]+1,key:l.key}});
+}
+function place(s,x0,x1,y,vis,round){
+  var w=Math.round(x1-x0),h=Math.round(s.h);
+  if(!vis||w<10){s.box.style.display='none';return}
+  if(y>-20&&y<innerHeight)s.h=Math.min(s.max,s.h+s.rate/60*s.dt);
+  if(h<3){s.box.style.display='none';return}
+  var b=s.box;b.style.display='block';b.style.width=w+'px';b.style.height=(h+6)+'px';
+  b.style.left=(x0+scrollX)+'px';b.style.top=(y+scrollY-h-2)+'px';
+  if(h!==s.last||w!==s.w){draw(s,w);s.last=h;s.w=w}
+  surf.push({x0:x0,x1:x1,w:w,y:y,s:s});
+}
+function frame(dt){
+  surf=[];var vh=innerHeight,cards=document.querySelectorAll('.card'),i,r;
+  for(i=0;i<cards.length;i++){
+    var c=cards[i],s=reg.get(c)||make(c,24,.5,.5,false);s.dt=dt;r=c.getBoundingClientRect();
+    place(s,r.left+8,r.right-8,r.top+1,r.width>20&&c.classList.contains('in')&&r.bottom>-80&&r.top<vh+80);
+  }
+  var wm=document.getElementById('wordmark'),svg=wm&&wm.querySelector('svg');
+  if(svg&&document.body.classList.contains('ready')){
+    var L=wmLetters(),vb=svg.viewBox.baseVal,sr=svg.getBoundingClientRect(),k=sr.width/vb.width;
+    var vis=sr.width>20&&sr.bottom>-80&&sr.top<vh+80,y=sr.top+(0-vb.y)*k+2;
+    for(i=0;i<L.length;i++){
+      var l=L[i],s2=reg.get(l.key)||make(l.key,13,.35,1.1,true);s2.dt=dt;
+      place(s2,sr.left+(l.c0-vb.x)*k-1,sr.left+(l.c1-vb.x)*k+1,y,vis&&performance.now()>2600);
+    }
   }
 }
 function melt(s){
-  if(s.h<3)return;var b=s.box,r=b.getBoundingClientRect(),n=Math.round(10+s.h),sy=scrollY,sx=scrollX;
+  if(s.h<3)return;var r=s.box.getBoundingClientRect(),n=Math.round(6+s.h),sy=scrollY,sx=scrollX;
   for(var i=0;i<n;i++){
-    var c=document.createElement('div'),z=4+Math.random()*8,x=r.left+sx+Math.random()*r.width,y=r.top+sy+Math.random()*r.height;
+    var c=document.createElement('div'),z=3+Math.random()*7,x=r.left+sx+Math.random()*r.width,y=r.top+sy+Math.random()*r.height;
     c.className='snowchunk';c.style.cssText='width:'+z+'px;height:'+z+'px;left:'+x+'px;top:'+y+'px';
     document.body.appendChild(c);
-    var dx=(Math.random()-.5)*70,fall=140+Math.random()*260,rot=(Math.random()-.5)*200;
-    var a=c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+fall+'px) rotate('+rot+'deg)',opacity:0}],{duration:650+Math.random()*700,easing:'cubic-bezier(.5,0,.9,.55)',fill:'forwards'});
+    var dx=(Math.random()-.5)*60,fall=120+Math.random()*240,rot=(Math.random()-.5)*180;
+    var a=c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+fall+'px) rotate('+rot+'deg)',opacity:0}],{duration:600+Math.random()*700,easing:'cubic-bezier(.5,0,.9,.55)',fill:'forwards'});
     a.onfinish=(function(c){return function(){c.remove()}})(c);
   }
-  s.h=0;s.last=-1;b.style.display='none';
+  s.h=0;s.last=-1;s.box.style.display='none';
 }
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var D={"EN": {"تخطَّ إلى الأعمال": "Skip to work", "أجهّز مساحة العمل": "Setting up the workspace", "الرئيسية": "Home", "أعمالي": "Work", "نبذة عني": "About", "خبراتي": "Experience", "الشهادات": "Certificates", "تواصل": "Contact", "تواصل معي": "Get in touch", "مهندس برمجيات يحوّل احتياجات المستخدمين وأهداف المنتج إلى واجهات واضحة وقابلة للتنفيذ على جميع المنصات، بدءًا من البحث وهيكلة المعلومات وحتى التطوير والتنفيذ.": "A software engineer who turns user needs and product goals into clear, buildable interfaces across every platform, from research and information architecture through development and delivery.", "شاهد أعمالي": "View my work", "عملت مع": "Worked with", "حاليًا": "Current", "تصميم المنتجات": "Product design", "أبحاث المستخدم": "User research", "حل المشكلات": "Problem solving", "تجربة المستخدم": "User experience", "تصميم التفاعل": "Interaction design", "أنظمة التصميم": "Design systems", "هيكلة المعلومات": "Information architecture", "النماذج الأولية": "Prototyping", "أعمال": "Selected", "مختارة": "work", "تصميم UI/UX": "UI/UX design", "هندسة الواجهات (Frontend)": "Frontend engineering", "الكل": "All", "الموارد البشرية": "HR", "اللياقة": "Fitness", "إدارة المخزون": "Inventory", "التعليم": "Education", "دراسة حالة · Notion": "Case study · Notion", "دراسة حالة · Behance": "Case study · Behance", "منظومة لتقدير الموظفين تجمع بين لوحة تحكم للموارد البشرية وتطبيقين للجوال.": "An employee recognition system combining an HR dashboard with two mobile apps.", "تطبيق لياقة يتيح تخصيص خطة التمرين وفق الأيام والأهداف والعضلات المستهدفة.": "A fitness app that personalizes the workout plan by days, goals and target muscles.", "نظام لإدارة المخزون يتيح تتبّع الأصناف المعرّضة للنفاد والطلبات وجرد المستودع من لوحة تحكم وتطبيق جوال.": "An inventory system for tracking low-stock items, orders and warehouse counts from a dashboard and a mobile app.", "موقع وتطبيق جوال لتعلّم اللغات.": "A website and mobile app for learning languages.", "توجد أعمال أخرى لا يمكن عرضها بسبب اتفاقيات عدم الإفصاح (NDA)،": "Other projects can't be shown because of NDAs,", "وأعمال جديدة سأضيفها قريبًا، فالبورتفوليو ما زال جديدًا وقيد التطوير.": "and new work is coming soon. This portfolio is still new and growing.", "توجد أعمال أخرى لا يمكن عرضها بسبب اتفاقيات عدم الإفصاح (NDA)، وأعمال جديدة سأضيفها قريبًا، فالبورتفوليو ما زال جديدًا وقيد التطوير.": "Other projects can't be shown because of NDAs. New work is coming soon, since this portfolio is still new and growing.", "لديك مشروع مشابه؟ لنتحدث": "Have a similar project? Let's talk", "نبذة": "About", "عني": "me", "في سطور": "In brief", "أنا سيف عمرو، أصمّم تجارب رقمية واضحة وسهلة الاستخدام.": "I'm Seif Amr. I design clear, easy-to-use digital experiences.", "أدرس هندسة الحاسبات، وأجمع بين فهم المستخدم والتفكير التقني: أبدأ بالبحث وهيكلة المعلومات، ثم أصمّم الواجهات والنماذج الأولية للجوال والويب ولوحات التحكم، وأُنفّذ التصميم بنفسي. وأعمل أيضًا مطوّر واجهات أمامية (Frontend Developer) ومطوّر تطبيقات جوال باستخدام React Native. يهمّني أن يكون لكل قرار تصميمي سبب.": "I study computer engineering and combine user understanding with technical thinking. I start with research and information architecture, then design interfaces and prototypes for mobile, web and dashboards, and build the design myself. I also work as a frontend developer and a mobile developer with React Native. Every design decision should have a reason.", "كودي ومشاريعي على GitHub:": "My code and projects on GitHub:", "مسارات المستخدم": "User flows", "اضغط على أي أداة.": "Tap any tool.", "كيف أعمل": "How I work", "أفهم المشكلة": "Understand the problem", "أبدأ بأبحاث المستخدم وتحليل المنافسين لأعرف ما الذي يحتاج إلى حل فعلًا.": "I start with user research and competitor analysis to learn what actually needs solving.", "أنظّم التجربة": "Structure the experience", "أبني هيكلة المعلومات ومسارات المستخدم والـ wireframes قبل أي تفاصيل بصرية.": "I build the information architecture, user flows and wireframes before any visual detail.", "أصمّم وأختبر": "Design and test", "أُنتج الواجهات والنماذج الأولية، وأحسّنها بناءً على اختبارات الاستخدام والملاحظات.": "I produce interfaces and prototypes, then refine them from usability tests and feedback.", "أُنفّذ بنفسي": "Build it myself", "أحوّل التصميم إلى منتج يعمل، بصفتي مطوّر واجهات أمامية وتطبيقات جوال بـ": "I turn the design into a working product as a frontend and mobile developer using", "، وأتابع كل تفصيلة حتى يخرج كما صُمّم.": ", and I follow every detail until it ships as designed.", "5 محطات": "5 stops", "5 محطات من أول تدريب إلى عملي الحالي. اختر محطة من الخريطة لترى ما عملت عليه فيها.": "Five stops, from my first internship to my current role. Pick a stop on the map to see what I worked on.", "التفاصيل أسفل الخريطة": "Details below the map", "الحالية": "Current", "ما عملت عليه هنا": "What I did here", "أصمّم مسارات المستخدم والنماذج الأولية والواجهات عالية الدقة في Figma.": "I design user flows, prototypes and high-fidelity interfaces in Figma.", "أحوّل متطلبات المنتج واحتياجات المستخدمين إلى تجارب واضحة وقابلة للاستخدام.": "I turn product requirements and user needs into clear, usable experiences.", "أطوّر التصميم بناءً على الملاحظات وأجهّز وثائق التصميم للتنفيذ.": "I iterate on the design from feedback and prepare design documentation for delivery.", "أتعاون مع الفريق لضمان توافق التصميم مع متطلبات المنتج والتنفيذ.": "I work with the team to keep the design aligned with product requirements and implementation.", "مصر": "Egypt", "عقد": "Contract", "هجين": "Hybrid", "اختبارات الاستخدام": "Usability testing", "شخصيات المستخدم": "Personas", "خرائط الرحلة": "Journey maps", "إمكانية الوصول": "Accessibility", "التفكير التصميمي": "Design thinking", "التنفيذ": "Implementation", "10 شهادات في تصميم الواجهات وتجربة المستخدم وتصميم المنتجات، من جهات تدريب وشركات عالمية ومحلية.": "10 certificates in UI design, UX and product design from training providers and global and local companies.", "شهادات": "Certificates", "اختر أي شعار": "Select any logo", "لديك": "Got an", "فكرة": "idea?", "منتج": "", "أو": "", "تحدٍّ؟": "", "لنتحدث": "Let's talk", "اكتب لي نبذة قصيرة عن فكرتك أو المشكلة التي تواجهها، وسأرد عليك عبر البريد الإلكتروني.": "Send me a short note about your idea or the problem you're facing, and I'll reply by email.", "الاسم (مطلوب)": "Name (required)", "البريد الإلكتروني (مطلوب)": "Email (required)", "رسالتك (مطلوب)": "Your message (required)", "إرسال الرسالة": "Send message", "ستصلني رسالتك مباشرة على بريدي، دون أن تفتح تطبيق البريد.": "Your message reaches my inbox directly, without opening your mail app.", "البريد الإلكتروني": "Email", "الهاتف": "Phone", "السيرة الذاتية": "Résumé", "تحميل بصيغة PDF": "Download as PDF", "يشمل المشروع": "Project scope", "ناقش مشروعًا مشابهًا": "Discuss a similar project", "لوحة تحكم للموارد البشرية": "HR dashboard", "تطبيق جوال للموظف": "Employee mobile app", "تطبيق جوال للمدير": "Manager mobile app", "عرض دراسة الحالة على Notion": "View the case study on Notion", "تطبيق جوال": "Mobile app", "تخصيص أيام التمرين": "Customizable workout days", "تحديد الأهداف والعضلات المستهدفة": "Goals and target muscles", "عرض دراسة الحالة على Behance": "View the case study on Behance", "لوحة تحكم للمخزون والطلبات": "Inventory and orders dashboard", "تطبيق جوال لعمليات المستودع": "Warehouse operations mobile app", "تنبيهات للأصناف المعرّضة للنفاد": "Low-stock alerts", "موقع ويب": "Website", "تطبيق جوال لتعلّم اللغات": "Language-learning mobile app", "مشاريع Frontend أنفّذها بالكود. اختر مشروعًا لترى التفاصيل، ثم افتحه مباشرة أو راجع الكود على GitHub.": "Frontend projects I build in code. Pick one to see the details, then open it live or review the code on GitHub.", "متاجر": "Stores", "مشروع Frontend": "Frontend project", "متجر ألعاب": "Game store", "واجهة متجر ألعاب متجاوبة تعرض الألعاب الرائجة والأكثر لعبًا وتصنيفات الألعاب، وتنقل الزائر إلى صفحات الشراء.": "A responsive game-store interface showing trending and most-played games and game categories, and sending visitors on to the purchase pages.", "صفحة رئيسية بعنوان رئيسي وزر بحث": "Home page with a headline and search button", "قسم الألعاب الرائجة والأكثر لعبًا": "Trending and most-played section", "أهم تصنيفات الألعاب": "Top game categories", "صفحة تواصل": "Contact page", "رؤية المشروع مباشرة": "View live project", "الكود على GitHub": "Code on GitHub", "الكود": "Code", "عرض المشروع": "View project", "مشروع واحد": "1 project", "مشروعان": "2 projects", "شهادة إتمام": "Certificate of completion", "من": "from", "مجموعة العربي": "ELARABY Group", "أبحاث المستخدم ": "User research", "أبدأ بفهم الناس ومشكلاتهم، مع تحليل المنافسين.": "I start by understanding people and their problems, with competitor analysis.", "أبني تطبيقات الجوال وأطوّر واجهاتها الأمامية باستخدام": "I build mobile apps and develop their frontends using", "أجريت أبحاث مستخدم وتحليل منافسين لدعم قرارات التصميم.": "I ran user research and competitor analysis to support design decisions.", "أجريت أبحاث مستخدم وتحليل منافسين واختبارات استخدام.": "I ran user research, competitor analysis and usability tests.", "أرسم الخطوات من أول لحظة حتى إنجاز المهمة.": "I map the steps from the first moment to task completion.", "أستعين بأدوات الذكاء الاصطناعي لتوفير الوقت وتسريع التنفيذ.": "I use AI tools to save time and speed up delivery.", "أنشأت هيكلة المعلومات ومسارات المستخدم والـ wireframes والنماذج الأولية.": "I created information architecture, user flows, wireframes and prototypes.", "أنفّذ واجهات الويب بنفسي وأحوّل التصميم إلى صفحات تعمل.": "I build web interfaces myself and turn designs into working pages.", "اكتب اسمك وبريدك الإلكتروني ورسالتك ثم أعد المحاولة.": "Enter your name, email and message, then try again.", "اكتب اسمك.": "Enter your name.", "اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.": "Enter a valid email address, such as name@example.com.", "اكتب رسالتك قبل الإرسال.": "Write your message before sending.", "بعض الحقول تحتاج إلى تعديل. اقرأ الملاحظة أسفل كل حقل ثم أعد المحاولة.": "Some fields need attention. Read the note under each field and try again.", "تعاونت مع سبعة مصمّمي تجربة مستخدم خبراء.": "I collaborated with seven expert UX designers.", "تعاونت مع فرق التطوير لمواءمة التصميم مع المتطلبات التقنية.": "I worked with development teams to align the design with technical requirements.", "تعاونت مع فرق المنتج والتطوير وجهّزت وثائق التصميم والتسليم للمطوّرين.": "I worked with product and development teams and prepared design and handoff documentation for developers.", "تعاونت مع فرق متعددة التخصصات لتحسين سهولة الاستخدام والاتساق البصري.": "I worked with cross-functional teams to improve usability and visual consistency.", "تعذّر الإرسال الآن. جرّب مرة أخرى أو راسلني على": "Couldn't send right now. Try again or email me at", "جارٍ إرسال رسالتك": "Sending your message", "جهّزت وثائق التصميم وسلّمت العمل للمطوّرين.": "I prepared design documentation and handed the work off to developers.", "حسّنت الحلول التصميمية بناءً على الملاحظات ومتطلبات المنتج.": "I refined design solutions based on feedback and product requirements.", "حوّلت متطلبات المنتج إلى تجارب ويب وجوال تتمحور حول المستخدم.": "I turned product requirements into user-centered web and mobile experiences.", "دعمت اختبارات الاستخدام وتحسين الحلول التصميمية.": "I supported usability testing and design refinement.", "صمّمت مسارات المستخدم والـ wireframes والنماذج الأولية التفاعلية والواجهات عالية الدقة.": "I designed user flows, wireframes, interactive prototypes and high-fidelity interfaces.", "صمّمت مسارات المستخدم والـ wireframes والنماذج الأولية والواجهات عالية الدقة.": "I designed user flows, wireframes, prototypes and high-fidelity interfaces.", "صمّمت منتجات رقمية من الفكرة الأولى حتى الواجهة عالية الدقة.": "I designed digital products from the first idea to the high-fidelity interface.", "طبّقت مبادئ التصميم المتجاوب وتصميم التفاعل.": "I applied responsive design and interaction design principles.", "لحظة من فضلك ثم أعد المحاولة.": "One moment, then try again.", "هياكل سريعة للشاشات قبل أي تفاصيل بصرية.": "Quick screen skeletons before any visual detail.", "واجهات عالية الدقة ونماذج أولية تفاعلية.": "High-fidelity interfaces and interactive prototypes.", "وصلتني رسالتك للتو. يمكنك إرسال رسالة أخرى بعد 30 ثانية.": "I just received your message. You can send another in 30 seconds.", "وصلتني رسالتك. سأرد عليك على بريدك الإلكتروني.": "Your message arrived. I'll reply by email.", "إيقاف الحركة التفاعلية لمسمى مصمم منتجات وباحث تجربة مستخدم": "Pause the interactive role animation", "تفعيل الحركة التفاعلية لمسمى مصمم منتجات وباحث تجربة مستخدم": "Resume the interactive role animation"}, "ATTR": {"Seif Amr، الرئيسية": "Seif Amr, home", "التنقل الرئيسي": "Main navigation", "أعمال مختارة": "Selected work", "نوع الأعمال": "Type of work", "فئات المشاريع": "Project categories", "انتقل إلى نبذة عني": "Go to About", "نبذة عني": "About me", "أدواتي وطرق عملي": "My tools and methods", "انتقل إلى الخبرات": "Go to Experience", "خبراتي": "My experience", "المحطة السابقة": "Previous stop", "المحطة التالية": "Next stop", "انتقل إلى الشهادات": "Go to Certificates", "الشهادات": "Certificates", "الجهات المانحة": "Issuing organizations", "انتقل إلى التواصل": "Go to Contact", "لديك فكرة منتج أو تحدٍّ؟ لنتحدث": "Got a product idea or a challenge? Let's talk", "مثل: أحتاج إلى تصميم لوحة تحكم لمنتج جديد": "For example: I need a dashboard design for a new product", "تواصل معي على واتساب": "Message me on WhatsApp", "واتساب": "WhatsApp", "العودة للأعلى": "Back to top", "إغلاق": "Close"}, "RX": [["^(\\d+) أعمال مختارة على شاشات الجوال والويب ولوحات التحكم\\. اختر أي مشروع لترى تفاصيله ورابط دراسة الحالة\\.$", "$1 selected projects across mobile, web and dashboards. Pick one to see the details and the case study link."], ["^مشروع واحد مختارة على شاشات الجوال والويب ولوحات التحكم\\. اختر أي مشروع لترى تفاصيله ورابط دراسة الحالة\\.$", "1 selected project across mobile, web and dashboards. Pick one to see the details and the case study link."], ["^مشروعان مختارة على شاشات الجوال والويب ولوحات التحكم\\. اختر أي مشروع لترى تفاصيله ورابط دراسة الحالة\\.$", "2 selected projects across mobile, web and dashboards. Pick one to see the details and the case study link."], ["^المحطة (\\d+) من (\\d+)$", "Stop $1 of $2"], ["^المحطة (\\d+): (.+?)(?: \\(الحالية\\))?$", "Stop $1: $2"], ["^تفاصيل مشروع (.+)$", "$1 project details"], ["^شعار (.+)$", "$1 logo"], ["^غلاف مشروع (.+?): تطبيق جوال لتعلّم اللغات$", "$1 project cover: language-learning mobile app"], ["^(\\d+) شهادات؟ ", "$1 certificates "]], "MONTHS": {"يناير": "Jan", "فبراير": "Feb", "مارس": "Mar", "أبريل": "Apr", "مايو": "May", "يونيو": "Jun", "يوليو": "Jul", "أغسطس": "Aug", "سبتمبر": "Sep", "أكتوبر": "Oct", "نوفمبر": "Nov", "ديسمبر": "Dec", "الآن": "Present"}},AR=/[\u0600-\u06FF]/,lang='ar',busy=false,done=[],adone=[];
+try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){}
+var rx=D.RX.map(function(r){return[new RegExp(r[0]),r[1]]});
+var mRx=new RegExp('('+Object.keys(D.MONTHS).join('|')+')','g');
+function tr(s,attr){
+  var t=attr?(D.ATTR[s]||D.EN[s]):D.EN[s];if(t!==undefined)return t;
+  for(var i=0;i<rx.length;i++)if(rx[i][0].test(s))return s.replace(rx[i][0],rx[i][1]);
+  if(/\d{4}/.test(s)&&mRx.test(s)){mRx.lastIndex=0;return s.replace(mRx,function(m){return D.MONTHS[m]}).replace('–',' – ')}
+  mRx.lastIndex=0;return undefined;
+}
+function textNodes(root,f){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n;
+  while(n=w.nextNode())f(n);
+}
+function doNode(n){
+  var v=n.nodeValue;if(!AR.test(v))return;
+  var m=v.match(/^(\s*)([\s\S]*?)(\s*)$/),t=tr(m[2].replace(/\s+/g,' '));
+  if(t===undefined)return;
+  done.push([n,v]);n.nodeValue=m[1]+t+m[3];
+}
+var AT=['placeholder','aria-label','title','alt'];
+function doEl(e){
+  for(var i=0;i<AT.length;i++){var v=e.getAttribute&&e.getAttribute(AT[i]);
+    if(v&&AR.test(v)){var t=tr(v,1);if(t!==undefined){adone.push([e,AT[i],v]);e.setAttribute(AT[i],t)}}}
+}
+function scan(root){
+  if(root.nodeType===3){doNode(root);return}
+  if(root.nodeType!==1)return;
+  textNodes(root,doNode);doEl(root);
+  var q=root.querySelectorAll('[placeholder],[aria-label],[title],[alt]');for(var i=0;i<q.length;i++)doEl(q[i]);
+}
+function setBtn(){
+  var b=document.getElementById('lang');if(!b)return;
+  b.textContent=lang==='en'?'عربي':'EN';
+  b.setAttribute('aria-label',lang==='en'?'التبديل إلى العربية':'Switch to English');
+  b.setAttribute('lang',lang==='en'?'ar':'en');
+}
+var TITLE_AR=document.title;
+function apply(){
+  busy=true;
+  var h=document.documentElement;
+  if(lang==='en'){
+    h.lang='en';h.dir='ltr';scan(document.body);
+    document.title='Seif Amr | Software Engineer & Product Designer';
+  }else{
+    h.lang='ar';h.dir='rtl';
+    done.forEach(function(p){if(p[0].parentNode)p[0].nodeValue=p[1]});done=[];
+    adone.forEach(function(p){p[0].setAttribute(p[1],p[2])});adone=[];
+    document.title=TITLE_AR;
+  }
+  setBtn();busy=false;
+  window.dispatchEvent(new Event('langchange'));
+}
+var mo=new MutationObserver(function(ms){
+  if(busy||lang!=='en')return;busy=true;
+  ms.forEach(function(m){
+    if(m.type==='childList')m.addedNodes.forEach(scan);
+    else if(m.type==='characterData')doNode(m.target);
+    else if(m.type==='attributes')doEl(m.target);
+  });busy=false;
+});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#lang');if(!b)return;
+  lang=lang==='en'?'ar':'en';try{localStorage.setItem('lang',lang)}catch(_){}
+  apply();
+});
+window.__lang=function(){return lang};
+function init(){if(lang==='en')apply();else setBtn()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
