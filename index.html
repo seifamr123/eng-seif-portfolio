@@ -20,7 +20,7 @@
 <meta name="description" content="Eng. Seif Amr (سيف عمرو) portfolio — Product &amp; UX Designer, Researcher and Writer in Cairo. سيف عمرو، مصمم منتجات وتجربة مستخدم وباحث وكاتب. أحوّل المشكلات المعقّدة إلى تجارب واضحة على الجوال والويب ولوحات التحكم. ومطوّر واجهات أمامية وتطبيقات جوال بـ React Native.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.href=window.self.location.href}catch(e){}}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/KBR4JXuL0aG6XSvsZit90o6iM3n03UXgqkZiK4krIU=' 'sha256-Ef5wY+6R5dxdpYDsp6pvRencKRTePE5ug+3Rdz2Naxk=' 'sha256-HWavIwiHERtw3NzTSVY9/RIc+xqrJtteY2bKPDVR7rY=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-VPn+894sjS5d8mpqUbuVO9wfz3LAM/UnUBMSA7O+ay0=' 'sha256-XQUbHuvfASa4vKoQoTDGDmUDoWh+wMc1Bs0dCPNClQM=' 'sha256-bLToEO+AFL6bg04/YrlXuX8lURaKsja53Ief77P25LE=' 'sha256-fA/+VCyICqGvGX72tyPXE3hhDsl5iWVfFU0C6+0HDiI=' 'sha256-g+IfKbWuq23zuh5suMP582FuStLfRZJR3rb9JmiqTa4=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-jalGEF96t+EK4rcvPwRLFvSEIiLWrAEuapko/D4EDjs=' 'sha256-jxYsc8vddi2aYnPwK1XUW3oLAC+p6VHDWjHm9FVOees=' 'sha256-xjUC3jSXEGqORe35E69hM89LjeO6UPFV5bpfVFBaiww='; style-src 'self' 'sha256-QQznO3v2J4w/14Uuj9RGLaRCbKpmjhDqUlo5tjxpQwM='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/KBR4JXuL0aG6XSvsZit90o6iM3n03UXgqkZiK4krIU=' 'sha256-Ef5wY+6R5dxdpYDsp6pvRencKRTePE5ug+3Rdz2Naxk=' 'sha256-HWavIwiHERtw3NzTSVY9/RIc+xqrJtteY2bKPDVR7rY=' 'sha256-JGSEa/dfr2/WufotbVkIzqT91M6uj3S7kMbC6v2LPjg=' 'sha256-UYHvkF/obdiCrE6QQlAsp7/TXCpf8/3h9Mhp5J2f/dA=' 'sha256-VPn+894sjS5d8mpqUbuVO9wfz3LAM/UnUBMSA7O+ay0=' 'sha256-XQUbHuvfASa4vKoQoTDGDmUDoWh+wMc1Bs0dCPNClQM=' 'sha256-bLToEO+AFL6bg04/YrlXuX8lURaKsja53Ief77P25LE=' 'sha256-fA/+VCyICqGvGX72tyPXE3hhDsl5iWVfFU0C6+0HDiI=' 'sha256-g3FyX9f36WWq6XuAqezJA6W0XWz/GB+bnq5hdXZ2zLo=' 'sha256-iZAgfzb/vWMXRuFDoETqnC8qvUG0VvjMsrr5Ww0fa28=' 'sha256-jalGEF96t+EK4rcvPwRLFvSEIiLWrAEuapko/D4EDjs=' 'sha256-jxYsc8vddi2aYnPwK1XUW3oLAC+p6VHDWjHm9FVOees=' 'sha256-xjUC3jSXEGqORe35E69hM89LjeO6UPFV5bpfVFBaiww='; style-src 'self' 'sha256-QQznO3v2J4w/14Uuj9RGLaRCbKpmjhDqUlo5tjxpQwM='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src https://formsubmit.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Seif Amr Abubakr">
@@ -2848,7 +2848,13 @@ form.addEventListener('submit',function(e){
   try{sessionStorage.setItem('sent_at',String(Date.now()))}catch(e){}
   var subj='رسالة من '+nm+' عبر البورتفوليو',body=ms+'\n\n— '+nm+'\n'+em;
   note.textContent='جارٍ فتح تطبيق البريد لإرسال الرسالة';
-  location.href='mailto:saifbhq@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  var TO='saifbhq@gmail.com',q=function(o){return Object.keys(o).map(function(k){return k+'='+encodeURIComponent(o[k])}).join('&')},dom=em.split('@')[1].toLowerCase(),url;
+  if(matchMedia('(pointer:coarse)').matches)url=null;
+  else if(/^(gmail|googlemail)\.com$/.test(dom))url='https://mail.google.com/mail/?'+q({view:'cm',fs:1,to:TO,su:subj,body:body});
+  else if(/^(outlook|hotmail|live|msn)\./.test(dom))url='https://outlook.live.com/mail/0/deeplink/compose?'+q({to:TO,subject:subj,body:body});
+  else if(/^(yahoo|ymail|rocketmail)\./.test(dom))url='https://compose.mail.yahoo.com/?'+q({to:TO,subject:subj,body:body});
+  if(url){var w=window.open(url,'_blank','noopener');if(!w)location.href=url}
+  else location.href='mailto:'+TO+'?'+q({subject:subj,body:body});
 });
 })();
 
